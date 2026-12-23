@@ -9,7 +9,7 @@ React admin dashboard at `/admin`.
 | Intended canonical origin | https://nexorium.ir/ |
 | Cloudflare Pages project | `new-nexorium-ir` (production branch `main`) |
 | Pages URL (live now) | https://new-nexorium-ir.pages.dev |
-| First production deployment | https://efc74efb.new-nexorium-ir.pages.dev |
+| Latest production deployment | https://8cb18c49.new-nexorium-ir.pages.dev (branch `main`, commit `e5f4d1e`) |
 | D1 database / binding | `new-nexorium-db` / `DB` (`c4dc48a9-461c-42e7-8a84-1777df09d4be`) |
 | Admin panel | `/admin` (no public registration; one-time `SETUP_TOKEN` provisioning) |
 | Hosting architecture | Cloudflare Pages + Pages Functions only (no Workers, no R2, no external DB) |
@@ -288,7 +288,7 @@ Last results (this build):
 | Vitest unit tests | 27/27 pass (Markdown rendering + XSS sanitization, validation/URL/phone, PBKDF2 auth, WebP/JPEG/PNG sniffing + dimensions, 512 KB limit, BLOB conversion) |
 | API/SSR E2E | 55/55 pass (all public routes, unique SSR metadata/JSON-LD/doctype, drafts hidden, sitemap/robots/RSS, product/project/post/page/tag/category CRUD, unpublish, Markdown stored-XSS, settings reflection & validation, media upload/ETag/304/redirect/limits/reference protection, contact form HTML + JSON + honeypot + dedupe + rate limit + inbox, CSRF, Origin check, login throttling, session revocation, logout) |
 | Browser/UI (Edge headless via puppeteer-core) | 19/19 pass (overflow sweep at 320/375/390/768/1024/1440 px; nav switch at 1024; mobile menu; Vazirmatn; prose table/code contained scroll at 375; contact AJAX; admin login/logout, sidebar navigation, mobile drawer, product create + Markdown preview + delete via dialog, browser compression of a 6 MB PNG to 376.6 KB then D1 upload/delete, inbox handling, settings save, no console errors) |
-| Production verification (`new-nexorium-ir.pages.dev`) | 38/38 pass (SSR + seeded D1 content, assets, admin shell, security headers, setup closed after provisioning, login, `HttpOnly`+`Secure`+`SameSite` cookie, D1 dashboard, logout revocation) |
+| Production verification (`new-nexorium-ir.pages.dev`) | 38/38 pass with `--provision` (first run, including one-time admin provisioning) and 33/33 on the read-only rerun (SSR + seeded D1 content, assets, admin shell, security headers, setup closed after provisioning, login, `HttpOnly`+`Secure`+`SameSite` cookie, D1 dashboard, logout revocation) |
 | Lighthouse (in-app browser, local build, `/`, `/products/car-flasher-kit`, `/blog/…`) | Accessibility 100, Best Practices 100, SEO 100 on all three pages; the available Lighthouse tool does not run the performance category, so no performance score is claimed here |
 
 ---
