@@ -9,7 +9,7 @@ React admin dashboard at `/admin`.
 | Intended canonical origin | https://nexorium.ir/ |
 | Cloudflare Pages project | `new-nexorium-ir` (production branch `main`) |
 | Pages URL (live now) | https://new-nexorium-ir.pages.dev |
-| Latest production deployment | https://8cb18c49.new-nexorium-ir.pages.dev (branch `main`, commit `e5f4d1e`) |
+| Production alias / deployment URLs | https://new-nexorium-ir.pages.dev (per-deploy URLs: `npx wrangler pages deployment list --project-name new-nexorium-ir`) |
 | D1 database / binding | `new-nexorium-db` / `DB` (`c4dc48a9-461c-42e7-8a84-1777df09d4be`) |
 | Admin panel | `/admin` (no public registration; one-time `SETUP_TOKEN` provisioning) |
 | Hosting architecture | Cloudflare Pages + Pages Functions only (no Workers, no R2, no external DB) |
