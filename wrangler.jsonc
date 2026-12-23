@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "new-nexorium-ir",
+  "compatibility_date": "2026-12-23",
+  "pages_build_output_dir": "./dist",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "new-nexorium-db",
+      "database_id": "c4dc48a9-461c-42e7-8a84-1777df09d4be",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Local development secrets for Cloudflare Pages Functions.
+# Copy this file to `.dev.vars` and set a long random value. NEVER commit `.dev.vars`.
+#
+# SETUP_TOKEN protects the one-time /admin setup flow. Generate one with:
+#   node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+SETUP_TOKEN=replace-with-a-long-random-secret-at-least-16-characters
