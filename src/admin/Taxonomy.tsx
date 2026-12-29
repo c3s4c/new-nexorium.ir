@@ -311,7 +311,7 @@ export function TaxonomyPage() {
       >
         {categoryForm ? (
           <div className="grid gap-4">
-            {modalError ? <p className="rounded-xl border border-bad/35 bg-bad/[0.08] px-3.5 py-2.5 text-sm leading-7 text-[#fecdd3]">{modalError}</p> : null}
+            {modalError ? <p className="rounded-xl border border-bad/35 bg-bad/[0.08] px-3.5 py-2.5 text-sm leading-7 text-[#991b1b]">{modalError}</p> : null}
             <Field label="نام دسته‌بندی" htmlFor="cat-name" error={fieldErrors.name} required>
               <input
                 id="cat-name"
@@ -369,7 +369,7 @@ export function TaxonomyPage() {
       >
         {tagForm ? (
           <div className="grid gap-4">
-            {modalError ? <p className="rounded-xl border border-bad/35 bg-bad/[0.08] px-3.5 py-2.5 text-sm leading-7 text-[#fecdd3]">{modalError}</p> : null}
+            {modalError ? <p className="rounded-xl border border-bad/35 bg-bad/[0.08] px-3.5 py-2.5 text-sm leading-7 text-[#991b1b]">{modalError}</p> : null}
             <Field label="نام برچسب" htmlFor="tag-name" error={fieldErrors.name} required>
               <input
                 id="tag-name"
@@ -404,7 +404,7 @@ export function TaxonomyPage() {
               {deleteTarget.type === 'category' && (deleteTarget.item.usage_count ?? 0) > 0 ? (
                 <span className="mt-2 block text-xs text-warn">این دسته‌بندی در {(deleteTarget.item.usage_count ?? 0).toLocaleString('fa-IR')} محتوا استفاده شده است؛ تا زمانی که محتوای مرتبط به دسته‌بندی دیگری منتقل نشود، حذف ممکن نیست.</span>
               ) : null}
-              {deleteError ? <span className="mt-2 block rounded-lg border border-bad/35 bg-bad/[0.08] px-3 py-2 text-xs leading-6 text-[#fecdd3]">{deleteError}</span> : null}
+              {deleteError ? <span className="mt-2 block rounded-lg border border-bad/35 bg-bad/[0.08] px-3 py-2 text-xs leading-6 text-[#991b1b]">{deleteError}</span> : null}
             </>
           ) : null
         }

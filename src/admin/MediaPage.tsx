@@ -163,7 +163,7 @@ export function MediaPage() {
               <article key={item.id} className="a-card overflow-hidden">
                 <div className="relative">
                   <MediaThumb id={item.id} alt={item.alt_text} className="aspect-[16/10] w-full" />
-                  <span className={`a-badge absolute right-2.5 top-2.5 border-black/30 bg-black/65 ${item.source === 'upload' ? '' : 'a-badge-accent'}`}>
+                  <span className={`a-badge absolute right-2.5 top-2.5 border-line bg-white/90 ${item.source === 'upload' ? '' : 'a-badge-accent'}`}>
                     {item.source === 'upload' ? 'بارگذاری در D1' : 'نشانی خارجی'}
                   </span>
                 </div>
@@ -255,9 +255,9 @@ export function MediaPage() {
           deleteTarget ? (
             <>
               آیا از حذف تصویر با شناسه «<strong className="font-mono text-ink" dir="ltr">{deleteTarget.id}</strong>» اطمینان دارید؟ این عملیات قابل بازگشت نیست.
-              {deleteError ? <span className="mt-2 block rounded-lg border border-bad/35 bg-bad/[0.08] px-3 py-2 text-xs leading-6 text-[#fecdd3]">{deleteError}</span> : null}
+              {deleteError ? <span className="mt-2 block rounded-lg border border-bad/35 bg-bad/[0.08] px-3 py-2 text-xs leading-6 text-[#991b1b]">{deleteError}</span> : null}
               {deleteUsages.length > 0 ? (
-                <ul className="mt-2 grid max-h-36 gap-1 overflow-y-auto rounded-lg border border-line bg-black/20 p-2.5 text-xs text-muted">
+                <ul className="mt-2 grid max-h-36 gap-1 overflow-y-auto rounded-lg border border-line bg-panel2 p-2.5 text-xs text-muted">
                   {deleteUsages.map((usage, idx) => (
                     <li key={idx}>• {usage}</li>
                   ))}

@@ -8,12 +8,12 @@ import { Button, Spinner } from './ui';
 
 function BrandPanel() {
   return (
-    <div className="relative hidden overflow-hidden border-s border-line bg-[#081120] p-10 lg:flex lg:flex-col lg:justify-between">
+    <div className="relative hidden overflow-hidden border-s border-line bg-panel2 p-10 lg:flex lg:flex-col lg:justify-between">
       <div
         className="pointer-events-none absolute inset-0 opacity-70"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(148,163,184,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.07) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(15,23,42,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.06) 1px, transparent 1px)',
           backgroundSize: '48px 48px',
           maskImage: 'radial-gradient(70% 70% at 50% 35%, #000 20%, transparent 80%)',
           WebkitMaskImage: 'radial-gradient(70% 70% at 50% 35%, #000 20%, transparent 80%)',

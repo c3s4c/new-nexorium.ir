@@ -147,7 +147,7 @@ export function SettingsPage() {
       />
 
       {formError ? (
-        <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-bad/35 bg-bad/[0.08] px-3.5 py-3 text-sm leading-7 text-[#fecdd3]" role="alert">
+        <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-bad/35 bg-bad/[0.08] px-3.5 py-3 text-sm leading-7 text-[#991b1b]" role="alert">
           <AlertTriangle className="mt-1 size-4 shrink-0" />
           <p className="m-0">{formError}</p>
         </div>

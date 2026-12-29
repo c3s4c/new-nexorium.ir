@@ -152,7 +152,7 @@ function GalleryField({ ids, onChange }: { ids: string[]; onChange: (ids: string
               <MediaThumb id={id} alt={`تصویر گالری ${idx + 1}`} className="aspect-[4/3] w-full" />
               <button
                 type="button"
-                className="absolute left-1.5 top-1.5 grid size-7 place-items-center rounded-lg border border-bad/40 bg-black/70 text-bad hover:bg-bad hover:text-[#26060c]"
+                className="absolute left-1.5 top-1.5 grid size-7 place-items-center rounded-lg border border-bad/40 bg-white/90 text-bad hover:bg-bad hover:text-white"
                 onClick={() => onChange(ids.filter((x) => x !== id))}
                 aria-label="حذف تصویر از گالری"
                 title="حذف از گالری"
@@ -190,7 +190,7 @@ function FeaturesEditor({ values, onChange }: { values: string[]; onChange: (val
       <div className="grid gap-2">
         {values.map((value, idx) => (
           <div key={idx} className="flex items-center gap-2">
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-line bg-white/[0.03] text-xs text-muted">{idx + 1}</span>
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-line bg-panel2 text-xs text-muted">{idx + 1}</span>
             <input
               className="a-input"
               value={value}
@@ -331,7 +331,7 @@ function PublishCard({
             <input id="publish-date" type="datetime-local" className="a-input text-left" dir="ltr" value={publishedLocal} onChange={(event) => onPublishedChange(event.target.value)} />
           </Field>
           {showFeatured && onFeaturedChange ? (
-            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-line bg-white/[0.02] px-3 py-2.5">
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-line bg-panel2 px-3 py-2.5">
               <input type="checkbox" className="mt-1.5 size-4 accent-[#38bdf8]" checked={Boolean(isFeatured)} onChange={(event) => onFeaturedChange(event.target.checked)} />
               <span>
                 <span className="flex items-center gap-1.5 text-sm font-semibold text-ink">
@@ -367,7 +367,7 @@ function PublishCard({
 function FormError({ message }: { message: string }) {
   if (!message) return null;
   return (
-    <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-bad/35 bg-bad/[0.08] px-3.5 py-3 text-sm leading-7 text-[#fecdd3]" role="alert">
+    <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-bad/35 bg-bad/[0.08] px-3.5 py-3 text-sm leading-7 text-[#991b1b]" role="alert">
       <AlertTriangle className="mt-1 size-4 shrink-0" />
       <p className="m-0">{message}</p>
     </div>
@@ -1120,7 +1120,7 @@ export function PostEditor({ id, navigate }: { id: number | null; navigate: (to:
               <div>
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                   <p className="a-label m-0">برچسب‌ها</p>
-                  <button type="button" className="text-xs font-semibold text-accent hover:text-white" onClick={() => navigate('/admin/taxonomy')}>
+                  <button type="button" className="text-xs font-semibold text-accent hover:text-ink" onClick={() => navigate('/admin/taxonomy')}>
                     مدیریت برچسب‌ها
                   </button>
                 </div>
@@ -1136,7 +1136,7 @@ export function PostEditor({ id, navigate }: { id: number | null; navigate: (to:
                           type="button"
                           onClick={() => toggleTag(tag.id)}
                           className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition ${
-                            active ? 'border-accent/55 bg-accent/15 font-semibold text-accent' : 'border-line bg-white/[0.02] text-muted hover:border-line2 hover:text-ink'
+                            active ? 'border-accent/55 bg-accent/15 font-semibold text-accent' : 'border-line bg-panel2 text-muted hover:border-line2 hover:text-ink'
                           }`}
                           aria-pressed={active}
                         >

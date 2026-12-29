@@ -303,12 +303,12 @@ export function MessagesPage({ navigate, openId }: { navigate: (to: string) => v
             </div>
 
             <div className="grid gap-2 sm:grid-cols-2">
-              <a className="flex items-center gap-2.5 rounded-xl border border-line bg-white/[0.02] px-3.5 py-2.5 text-sm text-ink2 hover:border-accent/40" href={`tel:${selected.phone}`} dir="ltr">
+              <a className="flex items-center gap-2.5 rounded-xl border border-line bg-panel2 px-3.5 py-2.5 text-sm text-ink2 hover:border-accent/40" href={`tel:${selected.phone}`} dir="ltr">
                 <Phone className="size-4 shrink-0 text-accent" />
                 <span>{selected.phone}</span>
               </a>
               {selected.email ? (
-                <a className="flex items-center gap-2.5 rounded-xl border border-line bg-white/[0.02] px-3.5 py-2.5 text-sm text-ink2 hover:border-accent/40" href={`mailto:${selected.email}`} dir="ltr">
+                <a className="flex items-center gap-2.5 rounded-xl border border-line bg-panel2 px-3.5 py-2.5 text-sm text-ink2 hover:border-accent/40" href={`mailto:${selected.email}`} dir="ltr">
                   <Mail className="size-4 shrink-0 text-accent" />
                   <span className="truncate">{selected.email}</span>
                 </a>
@@ -319,12 +319,12 @@ export function MessagesPage({ navigate, openId }: { navigate: (to: string) => v
 
             <div>
               <p className="a-label">موضوع</p>
-              <p className="rounded-xl border border-line bg-white/[0.02] px-3.5 py-2.5 text-sm font-semibold text-ink">{selected.subject}</p>
+              <p className="rounded-xl border border-line bg-panel2 px-3.5 py-2.5 text-sm font-semibold text-ink">{selected.subject}</p>
             </div>
 
             <div>
               <p className="a-label">متن پیام</p>
-              <div className="max-h-[320px] overflow-y-auto whitespace-pre-wrap break-words rounded-xl border border-line bg-[#080f1b] px-4 py-3.5 text-sm leading-8 text-ink2">
+              <div className="max-h-[320px] overflow-y-auto whitespace-pre-wrap break-words rounded-xl border border-line bg-panel px-4 py-3.5 text-sm leading-8 text-ink2">
                 {selected.message}
               </div>
             </div>
@@ -339,7 +339,7 @@ export function MessagesPage({ navigate, openId }: { navigate: (to: string) => v
                   onClick={() => changeStatus(selected, st)}
                   className={cx(
                     'rounded-full border px-3 py-1.5 text-xs transition disabled:opacity-50',
-                    selected.status === st ? 'border-accent/55 bg-accent/15 font-semibold text-accent' : 'border-line bg-white/[0.02] text-muted hover:border-line2 hover:text-ink'
+                    selected.status === st ? 'border-accent/55 bg-accent/15 font-semibold text-accent' : 'border-line bg-panel2 text-muted hover:border-line2 hover:text-ink'
                   )}
                 >
                   {STATUS_META[st].label}

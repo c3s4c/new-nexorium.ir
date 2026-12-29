@@ -10,7 +10,7 @@ if (!container) throw new Error('Root element not found');
 
 createRoot(container).render(
   <StrictMode>
-    <Theme theme={themes[defaultThemeSlug]} mode="dark">
+    <Theme theme={themes[defaultThemeSlug]} mode="light">
       <App />
     </Theme>
   </StrictMode>

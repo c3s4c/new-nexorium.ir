@@ -311,7 +311,7 @@ export function Layout({ settings, meta, currentPath, footerPages, jsonLd = [], 
   const faviconHref = settings.favicon_media_id ? `/media/${settings.favicon_media_id}` : '/favicon.svg';
   const appleIconHref = settings.favicon_media_id ? faviconHref : '/apple-touch-icon.png';
   return (
-    <html lang="fa" dir="rtl" data-theme="dark" data-astryx-theme="nexorium" data-astryx-theme-colors="">
+    <html lang="fa" dir="rtl" data-theme="light" data-astryx-theme="nexorium" data-astryx-theme-colors="">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -319,8 +319,8 @@ export function Layout({ settings, meta, currentPath, footerPages, jsonLd = [], 
         <meta name="description" content={meta.description} />
         <meta name="robots" content={meta.robots} />
         <link rel="canonical" href={meta.canonical} />
-        <meta name="theme-color" content="#060a11" />
-        <meta name="color-scheme" content="dark" />
+        <meta name="theme-color" content="#f7f8fa" />
+        <meta name="color-scheme" content="light" />
 
         <meta property="og:locale" content="fa_IR" />
         <meta property="og:type" content={meta.ogType} />
@@ -353,10 +353,10 @@ export function Layout({ settings, meta, currentPath, footerPages, jsonLd = [], 
 
         <link rel="preload" href="/fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/vazirmatn-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="/css/astryx-reset.css" />
-        <link rel="stylesheet" href="/css/astryx.css" />
-        <link rel="stylesheet" href="/css/nexorium.css" />
-        <link rel="stylesheet" href="/css/site.css" />
+        <link rel="stylesheet" href="/css/astryx-reset.css?v=2" />
+        <link rel="stylesheet" href="/css/astryx.css?v=2" />
+        <link rel="stylesheet" href="/css/nexorium.css?v=2" />
+        <link rel="stylesheet" href="/css/site.css?v=2" />
         <link rel="alternate" type="application/rss+xml" title={`وبلاگ ${settings.site_name}`} href="/rss.xml" />
 
         {jsonLd.map((obj, idx) => (

@@ -3,6 +3,6 @@ export default {
   type: 'theme',
   name: 'nexorium',
   displayName: 'Nexorium',
-  description: 'Deep-navy Nexorium brand theme with the cyan accent and Vazirmatn typography for RTL Persian UI.',
+  description: 'Light, minimal Nexorium brand theme with paper surfaces, slate ink, a deep-sky accent and Vazirmatn typography for RTL Persian UI.',
   maintained: false,
 };

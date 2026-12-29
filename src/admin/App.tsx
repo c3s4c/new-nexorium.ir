@@ -142,7 +142,7 @@ function SidebarContent({
           <ExternalLink className="size-[18px]" />
           <span>مشاهده وب‌سایت</span>
         </a>
-        <div className="mt-2 flex items-center gap-2.5 rounded-xl border border-line bg-white/[0.02] px-3 py-2.5">
+        <div className="mt-2 flex items-center gap-2.5 rounded-xl border border-line bg-panel2 px-3 py-2.5">
           <span className="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-panel2 text-xs font-bold text-accent">
             {(admin.display_name || admin.username).trim().slice(0, 1)}
           </span>
@@ -205,18 +205,18 @@ function AdminShell({
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[268px_minmax(0,1fr)]">
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-screen border-l border-line bg-[#080f1b] lg:block">
+      <aside className="sticky top-0 hidden h-screen border-l border-line bg-panel lg:block">
         <SidebarContent path={path} navigate={navigate} admin={admin} onLogout={onLogout} loggingOut={loggingOut} />
       </aside>
 
       {/* Mobile drawer */}
       {drawerOpen ? (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="منوی پنل مدیریت">
-          <div className="absolute inset-0 bg-black/65 backdrop-blur-sm" onClick={() => setDrawerOpen(false)} />
-          <aside className="absolute inset-y-0 right-0 flex w-[min(86vw,300px)] flex-col border-l border-line bg-[#080f1b] shadow-2xl">
+          <div className="absolute inset-0 bg-[#0f172a]/35 backdrop-blur-sm" onClick={() => setDrawerOpen(false)} />
+          <aside className="absolute inset-y-0 right-0 flex w-[min(86vw,300px)] flex-col border-l border-line bg-panel shadow-2xl">
             <button
               type="button"
-              className="absolute left-3 top-4 z-10 grid size-8 place-items-center rounded-lg text-muted hover:bg-white/5 hover:text-ink"
+              className="absolute left-3 top-4 z-10 grid size-8 place-items-center rounded-lg text-muted hover:bg-panel2 hover:text-ink"
               onClick={() => setDrawerOpen(false)}
               aria-label="بستن منو"
             >
@@ -245,7 +245,7 @@ function AdminShell({
             <ExternalLink className="size-3.5" />
             مشاهده سایت
           </a>
-          <span className="hidden max-w-[160px] truncate rounded-full border border-line bg-white/[0.03] px-3 py-1.5 text-xs text-ink2 md:inline-block">
+          <span className="hidden max-w-[160px] truncate rounded-full border border-line bg-panel2 px-3 py-1.5 text-xs text-ink2 md:inline-block">
             {admin.display_name || admin.username}
           </span>
         </header>
