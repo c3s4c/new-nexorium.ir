@@ -70,7 +70,7 @@ export function Toaster() {
           <span className="min-w-0 flex-1 break-words text-ink2">{item.message}</span>
           <button
             type="button"
-            className="shrink-0 rounded-md p-1 text-muted2 hover:bg-white/5 hover:text-ink"
+            className="shrink-0 rounded-md p-1 text-muted2 hover:bg-ink/5 hover:text-ink"
             onClick={() => setItems((prev) => prev.filter((t) => t.id !== item.id))}
             aria-label="بستن"
           >
@@ -233,7 +233,7 @@ export function Modal({
           <button
             type="button"
             onClick={onClose}
-            className="grid size-8 place-items-center rounded-lg text-muted hover:bg-white/5 hover:text-ink"
+            className="grid size-8 place-items-center rounded-lg text-muted hover:bg-ink/5 hover:text-ink"
             aria-label="بستن"
           >
             <X className="size-4" />
@@ -384,7 +384,7 @@ export function Pagination({
 export function EmptyState({ icon, title, text, action }: { icon?: ReactNode; title: string; text?: string; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-center justify-center gap-2 px-4 py-14 text-center">
-      <span className="mb-1 grid size-14 place-items-center rounded-2xl border border-line2 bg-white/[0.03] text-muted">
+      <span className="mb-1 grid size-14 place-items-center rounded-2xl border border-line2 bg-ink/[0.04] text-muted">
         {icon ?? <Info className="size-6" />}
       </span>
       <h3 className="text-base font-bold text-ink">{title}</h3>

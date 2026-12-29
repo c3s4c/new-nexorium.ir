@@ -96,11 +96,11 @@ export function MediaLibraryPanel({
                   <div className="relative">
                     <MediaThumb id={item.id} alt={item.alt_text} className="aspect-[4/3] w-full" />
                     {selected ? (
-                      <span className="absolute left-2 top-2 grid size-6 place-items-center rounded-full bg-accent text-[#04121d]">
+                      <span className="absolute left-2 top-2 grid size-6 place-items-center rounded-full bg-accent text-white">
                         <Check className="size-3.5" strokeWidth={3} />
                       </span>
                     ) : null}
-                    <span className="absolute bottom-2 right-2 rounded-full border border-line bg-black/65 px-2 py-0.5 text-[10px] text-ink2">
+                    <span className="absolute bottom-2 right-2 rounded-full border border-line bg-white/90 px-2 py-0.5 text-[10px] text-ink2">
                       {item.source === 'upload' ? 'بارگذاری‌شده' : 'نشانی خارجی'}
                     </span>
                   </div>
@@ -186,7 +186,7 @@ export function MediaUploadPanel({ onCreated }: { onCreated: (item: MediaItem) =
 
   return (
     <div className="grid gap-4">
-      <div className="rounded-2xl border border-dashed border-line2 bg-white/[0.02] p-5 text-center">
+      <div className="rounded-2xl border border-dashed border-line2 bg-ink/[0.03] p-5 text-center">
         <input
           ref={inputRef}
           id="media-upload-input"
@@ -209,7 +209,7 @@ export function MediaUploadPanel({ onCreated }: { onCreated: (item: MediaItem) =
       ) : null}
 
       {error ? (
-        <div className="flex items-start gap-2.5 rounded-xl border border-bad/35 bg-bad/[0.07] px-3.5 py-3 text-sm leading-7 text-[#fecdd3]">
+        <div className="flex items-start gap-2.5 rounded-xl border border-bad/35 bg-bad/[0.07] px-3.5 py-3 text-sm leading-7 text-bad">
           <AlertTriangle className="mt-1 size-4 shrink-0" />
           <p className="m-0">{error}</p>
         </div>
@@ -358,7 +358,7 @@ export function MediaUrlPanel({ onCreated }: { onCreated: (item: MediaItem) => v
       ) : null}
 
       {error ? (
-        <div className="flex items-start gap-2.5 rounded-xl border border-bad/35 bg-bad/[0.07] px-3.5 py-3 text-sm leading-7 text-[#fecdd3]">
+        <div className="flex items-start gap-2.5 rounded-xl border border-bad/35 bg-bad/[0.07] px-3.5 py-3 text-sm leading-7 text-bad">
           <AlertTriangle className="mt-1 size-4 shrink-0" />
           <p className="m-0">{error}</p>
         </div>

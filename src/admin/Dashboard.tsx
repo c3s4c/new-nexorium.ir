@@ -165,7 +165,7 @@ export function DashboardPage({ navigate, admin }: { navigate: (to: string) => v
                     <li key={`${item.type}-${item.id}`}>
                       <button
                         type="button"
-                        className="flex w-full items-center gap-3 px-5 py-3 text-start transition hover:bg-white/[0.03]"
+                        className="flex w-full items-center gap-3 px-5 py-3 text-start transition hover:bg-ink/[0.04]"
                         onClick={() => navigate(editPathFor(item.type, item.id))}
                       >
                         <span className="a-badge shrink-0">{CONTENT_LABELS[item.type]?.label ?? item.type}</span>
@@ -188,7 +188,7 @@ export function DashboardPage({ navigate, admin }: { navigate: (to: string) => v
             <section className="a-card overflow-hidden">
               <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
                 <h2 className="a-card-title">آخرین پیام‌های دریافتی</h2>
-                <button type="button" className="text-xs font-semibold text-accent hover:text-white" onClick={() => navigate('/admin/messages')}>
+                <button type="button" className="text-xs font-semibold text-accent hover:text-accent2" onClick={() => navigate('/admin/messages')}>
                   مشاهده همه
                 </button>
               </div>
@@ -200,7 +200,7 @@ export function DashboardPage({ navigate, admin }: { navigate: (to: string) => v
                     <li key={msg.id}>
                       <button
                         type="button"
-                        className="flex w-full items-start gap-3 px-5 py-3 text-start transition hover:bg-white/[0.03]"
+                        className="flex w-full items-start gap-3 px-5 py-3 text-start transition hover:bg-ink/[0.04]"
                         onClick={() => navigate(`/admin/messages/${msg.id}`)}
                       >
                         <span className="min-w-0 flex-1">
@@ -266,7 +266,7 @@ function StatCard({
       onClick={onClick}
       className={`a-card group flex items-start gap-3.5 p-4 text-start transition hover:border-line2 sm:p-5 ${highlight ? 'border-accent/35' : ''}`}
     >
-      <span className={`grid size-11 shrink-0 place-items-center rounded-xl border ${highlight ? 'border-accent/35 bg-accent/12 text-accent' : 'border-line bg-white/[0.03] text-ink2'}`}>
+      <span className={`grid size-11 shrink-0 place-items-center rounded-xl border ${highlight ? 'border-accent/35 bg-accent/12 text-accent' : 'border-line bg-ink/[0.04] text-ink2'}`}>
         {icon}
       </span>
       <span className="min-w-0 flex-1">

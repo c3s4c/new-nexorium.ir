@@ -6,12 +6,12 @@ import { Button, Field, Spinner } from './ui';
 
 function BrandPanel() {
   return (
-    <div className="relative hidden overflow-hidden border-s border-line bg-[#081120] p-10 lg:flex lg:flex-col lg:justify-between">
+    <div className="relative hidden overflow-hidden border-s border-line bg-panel2 p-10 lg:flex lg:flex-col lg:justify-between">
       <div
         className="pointer-events-none absolute inset-0 opacity-70"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(148,163,184,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.07) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(2,132,199,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(2,132,199,0.08) 1px, transparent 1px)',
           backgroundSize: '48px 48px',
           maskImage: 'radial-gradient(70% 70% at 50% 35%, #000 20%, transparent 80%)',
           WebkitMaskImage: 'radial-gradient(70% 70% at 50% 35%, #000 20%, transparent 80%)',
@@ -88,7 +88,7 @@ function AuthLayout({ children }: { children: ReactNode }) {
 
 function ErrorAlert({ message }: { message: string }) {
   return (
-    <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-bad/35 bg-bad/[0.08] px-3.5 py-3 text-sm leading-7 text-[#fecdd3]" role="alert">
+    <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-bad/35 bg-bad/[0.08] px-3.5 py-3 text-sm leading-7 text-bad" role="alert">
       <AlertTriangle className="mt-1 size-4 shrink-0" />
       <p className="m-0">{message}</p>
     </div>
@@ -172,7 +172,7 @@ export function LoginScreen({ onSuccess, notice }: { onSuccess: (me: MeResponse)
                 />
                 <button
                   type="button"
-                  className="absolute inset-y-0 left-2 my-auto grid size-8 place-items-center rounded-lg text-muted hover:bg-white/5 hover:text-ink"
+                  className="absolute inset-y-0 left-2 my-auto grid size-8 place-items-center rounded-lg text-muted hover:bg-ink/5 hover:text-ink"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? 'پنهان کردن رمز عبور' : 'نمایش رمز عبور'}
                 >
@@ -300,7 +300,7 @@ export function SetupScreen({ onSuccess }: { onSuccess: (me: MeResponse) => void
                 />
                 <button
                   type="button"
-                  className="absolute inset-y-0 left-2 my-auto grid size-8 place-items-center rounded-lg text-muted hover:bg-white/5 hover:text-ink"
+                  className="absolute inset-y-0 left-2 my-auto grid size-8 place-items-center rounded-lg text-muted hover:bg-ink/5 hover:text-ink"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? 'پنهان کردن رمز عبور' : 'نمایش رمز عبور'}
                 >

@@ -232,8 +232,8 @@ export function MarkdownEditor({
         ) : null}
 
         {mode !== 'edit' ? (
-          <div className="flex min-h-[300px] min-w-0 flex-col overflow-hidden rounded-[14px] border border-line2 bg-[#080f1b]">
-            <div className="flex items-center justify-between gap-2 border-b border-line bg-[#0b1424] px-3.5 py-2 text-xs text-muted">
+          <div className="flex min-h-[300px] min-w-0 flex-col overflow-hidden rounded-[14px] border border-line2 bg-panel">
+            <div className="flex items-center justify-between gap-2 border-b border-line bg-panel2 px-3.5 py-2 text-xs text-muted">
               <span className="inline-flex items-center gap-1.5">
                 پیش‌نمایش زنده
                 {loading ? <Spinner className="size-3.5" /> : null}

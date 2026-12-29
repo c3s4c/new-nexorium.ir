@@ -309,8 +309,8 @@ export function Layout({ settings, meta, currentPath, footerPages, jsonLd = [], 
         <meta name="description" content={meta.description} />
         <meta name="robots" content={meta.robots} />
         <link rel="canonical" href={meta.canonical} />
-        <meta name="theme-color" content="#070b12" />
-        <meta name="color-scheme" content="dark" />
+        <meta name="theme-color" content="#f6f9fc" />
+        <meta name="color-scheme" content="light" />
 
         <meta property="og:locale" content="fa_IR" />
         <meta property="og:type" content={meta.ogType} />
@@ -343,7 +343,7 @@ export function Layout({ settings, meta, currentPath, footerPages, jsonLd = [], 
 
         <link rel="preload" href="/fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
         <link rel="preload" href="/fonts/vazirmatn-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
-        <link rel="stylesheet" href="/css/site.css" />
+        <link rel="stylesheet" href="/css/site.css?v=light-theme" />
         <link rel="alternate" type="application/rss+xml" title={`وبلاگ ${settings.site_name}`} href="/rss.xml" />
 
         {jsonLd.map((obj) => (
