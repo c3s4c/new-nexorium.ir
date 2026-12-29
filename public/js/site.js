@@ -51,12 +51,16 @@
   if (!form) return;
 
   var statusEl = document.getElementById('contact-form-status');
-  var submitBtn = form.querySelector('[data-submit-btn]');
+  var submitBtn = form.querySelector('button[type="submit"]');
   var formCard = form.closest('.form-card');
   var fieldNames = ['name', 'phone', 'email', 'subject', 'message'];
 
+  function fieldWrapper(input) {
+    return input.closest('.astryx-field') || input.closest('.field');
+  }
+
   function clearErrors() {
-    Array.prototype.forEach.call(form.querySelectorAll('.field.has-error'), function (el) {
+    Array.prototype.forEach.call(form.querySelectorAll('.has-error'), function (el) {
       el.classList.remove('has-error');
     });
     Array.prototype.forEach.call(form.querySelectorAll('.field-error[data-js-error]'), function (el) {
@@ -93,7 +97,7 @@
       if (fieldNames.indexOf(name) === -1) return;
       var input = form.querySelector('[name="' + name + '"]');
       if (!input) return;
-      var wrapper = input.closest('.field');
+      var wrapper = fieldWrapper(input);
       if (!wrapper) return;
       wrapper.classList.add('has-error');
       input.setAttribute('aria-invalid', 'true');

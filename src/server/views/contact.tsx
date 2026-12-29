@@ -1,5 +1,10 @@
-/** @jsxImportSource hono/jsx */
+/** @jsxImportSource react */
+import { Banner } from '@astryxdesign/core/Banner';
+import { Button } from '@astryxdesign/core/Button';
+import { TextArea } from '@astryxdesign/core/TextArea';
+import { TextInput } from '@astryxdesign/core/TextInput';
 import { CONTACT_NOTICE, CONTACT_SUCCESS_MESSAGE } from '../../shared/constants';
+import { SvgIcon } from '../../shared/iconmcp';
 import type { SiteSettings } from '../../shared/types';
 import { Breadcrumbs } from './components';
 import { getSocialLinks, Icon } from './layout';
@@ -70,6 +75,8 @@ function displayValue(href: string, key: string): string {
   }
 }
 
+const noopChange = () => undefined;
+
 export function ContactPage({
   settings,
   values = {},
@@ -86,18 +93,18 @@ export function ContactPage({
   const links = new Map(getSocialLinks(settings).map((s) => [s.key, s]));
   return (
     <>
-      <section class="page-hero page-hero-compact">
-        <div class="container">
+      <section className="page-hero page-hero-compact">
+        <div className="container">
           <Breadcrumbs
             items={[
               { name: 'صفحه اصلی', path: '/' },
               { name: 'ارتباط با ما', path: '/contact' },
             ]}
           />
-          <div class="page-hero-inner">
-            <span class="eyebrow">ارتباط با نکسوریوم</span>
-            <h1 class="page-hero-title">ارتباط با ما</h1>
-            <p class="page-hero-desc">
+          <div className="page-hero-inner">
+            <span className="eyebrow">ارتباط با نکسوریوم</span>
+            <h1 className="page-hero-title">ارتباط با ما</h1>
+            <p className="page-hero-desc">
               برای گفت‌وگو درباره پروژه‌ها، همکاری‌های تخصصی یا دریافت اطلاعات بیشتر درباره محصولات و خدمات نکسوریوم، از راه‌های زیر با
               ما در ارتباط باشید.
             </p>
@@ -105,197 +112,133 @@ export function ContactPage({
         </div>
       </section>
 
-      <section class="section contact-section">
-        <div class="container contact-layout">
-          <div class="contact-info">
-            <span class="eyebrow">راه‌های ارتباطی</span>
-            <h2 class="section-title">از هر مسیری که راحت‌ترید</h2>
-            <p class="section-desc">کانال‌های رسمی ارتباط با نکسوریوم؛ روی هر کارت بزنید تا مستقیم باز شود.</p>
-            <div class="contact-cards">
+      <section className="section contact-section">
+        <div className="container contact-layout">
+          <div className="contact-info">
+            <span className="eyebrow">راه‌های ارتباطی</span>
+            <h2 className="section-title">از هر مسیری که راحت‌ترید</h2>
+            <p className="section-desc">کانال‌های رسمی ارتباط با نکسوریوم؛ روی هر کارت بزنید تا مستقیم باز شود.</p>
+            <div className="contact-cards">
               {CONTACT_CARDS.map((card) => {
                 const href = card.key === 'phone' ? (settings.phone ? `tel:${settings.phone}` : '') : settings[card.valueKey];
                 if (!href) return null;
                 return (
                   <a
-                    class={`contact-card contact-card-${card.key}`}
+                    key={card.key}
+                    className={`contact-card contact-card-${card.key}`}
                     href={href}
                     {...(card.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   >
-                    <span class="contact-card-ico">
+                    <span className="contact-card-ico">
                       <Icon name={card.icon} />
                     </span>
-                    <span class="contact-card-body">
-                      <span class="contact-card-title">{card.title}</span>
-                      <span class="contact-card-value" dir={card.ltr ? 'ltr' : undefined}>
+                    <span className="contact-card-body">
+                      <span className="contact-card-title">{card.title}</span>
+                      <span className="contact-card-value" dir={card.ltr ? 'ltr' : undefined}>
                         {displayValue(href, card.key)}
                       </span>
-                      <span class="contact-card-desc">{card.description}</span>
+                      <span className="contact-card-desc">{card.description}</span>
                     </span>
                     <Icon name={card.external ? 'arrow-up-left' : 'arrow-left'} cls="contact-card-arrow" />
                   </a>
                 );
               })}
             </div>
-            {links.size === 0 ? <p class="section-empty">راه‌های ارتباطی به‌زودی از طریق تنظیمات سایت اعلام خواهد شد.</p> : null}
+            {links.size === 0 ? <p className="section-empty">راه‌های ارتباطی به‌زودی از طریق تنظیمات سایت اعلام خواهد شد.</p> : null}
           </div>
 
-          <div class="contact-form-wrap" id="contact-form">
-            <div class="form-card">
-              <span class="eyebrow">فرم ارتباط</span>
-              <h2 class="form-title">پیام خود را برای ما بنویسید</h2>
-              <div class="notice notice-info">
-                <Icon name="info" />
-                <p>{CONTACT_NOTICE}</p>
+          <div className="contact-form-wrap" id="contact-form">
+            <div className="form-card">
+              <span className="eyebrow">فرم ارتباط</span>
+              <h2 className="form-title">پیام خود را برای ما بنویسید</h2>
+              <div className="site-banner">
+                <Banner status="info" title={CONTACT_NOTICE} />
               </div>
 
               {sent ? (
-                <div class="alert alert-success" role="status">
-                  <Icon name="check-circle" />
-                  <p>{CONTACT_SUCCESS_MESSAGE}</p>
+                <div className="site-banner alert-success" role="status">
+                  <Banner status="success" title={CONTACT_SUCCESS_MESSAGE} />
                 </div>
               ) : null}
               {formError ? (
-                <div class="alert alert-error" role="alert">
-                  <Icon name="alert" />
-                  <p>{formError}</p>
+                <div className="site-banner alert-error" role="alert">
+                  <Banner status="error" title={formError} />
                 </div>
               ) : null}
 
-              <form
-                class="contact-form"
-                id="contact-form-el"
-                method="post"
-                action="/contact"
-                novalidate
-                data-contact-form
-              >
-                <div class="form-row">
-                  <div class={`field ${errors.name ? 'has-error' : ''}`}>
-                    <label for="contact-name">
-                      نام و نام خانوادگی <span class="req">*</span>
-                    </label>
-                    <input
-                      id="contact-name"
-                      name="name"
-                      type="text"
-                      autocomplete="name"
-                      required
-                      maxlength={120}
-                      value={values.name ?? ''}
-                      aria-invalid={errors.name ? 'true' : undefined}
-                      aria-describedby={errors.name ? 'err-name' : undefined}
-                    />
-                    {errors.name ? (
-                      <p class="field-error" id="err-name">
-                        {errors.name}
-                      </p>
-                    ) : null}
-                  </div>
-                  <div class={`field ${errors.phone ? 'has-error' : ''}`}>
-                    <label for="contact-phone">
-                      شماره تلفن <span class="req">*</span>
-                    </label>
-                    <input
-                      id="contact-phone"
-                      name="phone"
-                      type="tel"
-                      inputmode="tel"
-                      autocomplete="tel"
-                      required
-                      maxlength={20}
-                      dir="ltr"
-                      placeholder="09123456789"
-                      value={values.phone ?? ''}
-                      aria-invalid={errors.phone ? 'true' : undefined}
-                      aria-describedby={errors.phone ? 'err-phone' : undefined}
-                    />
-                    {errors.phone ? (
-                      <p class="field-error" id="err-phone">
-                        {errors.phone}
-                      </p>
-                    ) : null}
-                  </div>
-                </div>
-
-                <div class="form-row">
-                  <div class={`field ${errors.subject ? 'has-error' : ''}`}>
-                    <label for="contact-subject">
-                      موضوع پیام <span class="req">*</span>
-                    </label>
-                    <input
-                      id="contact-subject"
-                      name="subject"
-                      type="text"
-                      required
-                      maxlength={200}
-                      value={values.subject ?? ''}
-                      aria-invalid={errors.subject ? 'true' : undefined}
-                      aria-describedby={errors.subject ? 'err-subject' : undefined}
-                    />
-                    {errors.subject ? (
-                      <p class="field-error" id="err-subject">
-                        {errors.subject}
-                      </p>
-                    ) : null}
-                  </div>
-                  <div class={`field ${errors.email ? 'has-error' : ''}`}>
-                    <label for="contact-email">
-                      نشانی ایمیل <span class="optional">(اختیاری)</span>
-                    </label>
-                    <input
-                      id="contact-email"
-                      name="email"
-                      type="email"
-                      autocomplete="email"
-                      maxlength={200}
-                      dir="ltr"
-                      value={values.email ?? ''}
-                      aria-invalid={errors.email ? 'true' : undefined}
-                      aria-describedby={errors.email ? 'err-email' : undefined}
-                    />
-                    {errors.email ? (
-                      <p class="field-error" id="err-email">
-                        {errors.email}
-                      </p>
-                    ) : null}
-                  </div>
-                </div>
-
-                <div class={`field ${errors.message ? 'has-error' : ''}`}>
-                  <label for="contact-message">
-                    متن پیام <span class="req">*</span>
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    rows={6}
-                    required
-                    maxlength={4000}
-                    value={values.message ?? ''}
-                    aria-invalid={errors.message ? 'true' : undefined}
-                    aria-describedby={errors.message ? 'err-message' : undefined}
+              <form className="contact-form" id="contact-form-el" method="post" action="/contact" noValidate data-contact-form>
+                <div className="form-row">
+                  <TextInput
+                    id="contact-name"
+                    label="نام و نام خانوادگی"
+                    isRequired
+                    value={values.name ?? ''}
+                    onChange={noopChange}
+                    htmlName="name"
+                    autoComplete="name"
+                    status={errors.name ? { type: 'error', message: errors.name } : undefined}
                   />
-                  {errors.message ? (
-                    <p class="field-error" id="err-message">
-                      {errors.message}
-                    </p>
-                  ) : null}
+                  <TextInput
+                    id="contact-phone"
+                    label="شماره تلفن"
+                    isRequired
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    placeholder="09123456789"
+                    value={values.phone ?? ''}
+                    onChange={noopChange}
+                    htmlName="phone"
+                    status={errors.phone ? { type: 'error', message: errors.phone } : undefined}
+                  />
                 </div>
+
+                <div className="form-row">
+                  <TextInput
+                    id="contact-subject"
+                    label="موضوع پیام"
+                    isRequired
+                    value={values.subject ?? ''}
+                    onChange={noopChange}
+                    htmlName="subject"
+                    status={errors.subject ? { type: 'error', message: errors.subject } : undefined}
+                  />
+                  <TextInput
+                    id="contact-email"
+                    label="نشانی ایمیل"
+                    type="email"
+                    autoComplete="email"
+                    isOptional
+                    value={values.email ?? ''}
+                    onChange={noopChange}
+                    htmlName="email"
+                    status={errors.email ? { type: 'error', message: errors.email } : undefined}
+                  />
+                </div>
+
+                <TextArea
+                  id="contact-message"
+                  label="متن پیام"
+                  isRequired
+                  rows={6}
+                  maxLength={4000}
+                  value={values.message ?? ''}
+                  onChange={noopChange}
+                  htmlName="message"
+                  status={errors.message ? { type: 'error', message: errors.message } : undefined}
+                />
 
                 {/* Honeypot field — hidden from real users, filled by bots. */}
-                <div class="hp-field" aria-hidden="true">
-                  <label for="contact-website">وب‌سایت</label>
-                  <input id="contact-website" name="website" type="text" tabindex={-1} autocomplete="off" />
+                <div className="hp-field" aria-hidden="true">
+                  <label htmlFor="contact-website">وب‌سایت</label>
+                  <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
                 </div>
 
-                <div class="form-status" id="contact-form-status" role="status" aria-live="polite" />
+                <div className="form-status" id="contact-form-status" role="status" aria-live="polite" />
 
-                <div class="form-actions">
-                  <button class="btn btn-primary btn-lg" type="submit" data-submit-btn>
-                    ارسال پیام
-                    <Icon name="send" />
-                  </button>
-                  <p class="form-hint">
+                <div className="form-actions">
+                  <Button type="submit" label="ارسال پیام" variant="primary" size="lg" icon={<SvgIcon name="send" size={18} />} />
+                  <p className="form-hint">
                     <Icon name="shield" />
                     اطلاعات شما فقط برای بررسی و پاسخ‌دهی به همین پیام استفاده می‌شود.
                   </p>

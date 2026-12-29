@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Archive, CheckCheck, Eye, Inbox, Mail, Phone, Search, Trash2 } from 'lucide-react';
+import { Archive, CheckCheck, Eye, Inbox, Mail, Phone, Search, Trash2 } from './icons';
 import type { ContactMessage, MessageStatus, Paginated } from '../shared/types';
 import { api, ApiError, formatDateFa } from './api';
 import {

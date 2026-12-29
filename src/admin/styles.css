@@ -1,4 +1,12 @@
-@import 'tailwindcss';
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+@import '../themes/nexorium/nexorium.css';
+@import '@astryxdesign/core/tailwind-theme.css';
+@import 'tailwindcss/utilities.css' layer(utilities);
 
 @font-face {
   font-family: 'Vazirmatn Variable';
@@ -290,6 +298,14 @@
   }
   .a-modal-lg { max-width: 920px; }
   .a-modal-xl { max-width: 1080px; }
+  .a-modal-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+  .a-eye-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px;
+    background: transparent; color: var(--color-text-secondary); cursor: pointer;
+  }
+  .a-eye-toggle:hover { color: var(--color-text-primary); }
+  .a-btn-astryx { white-space: nowrap; }
   .a-card-title { font-size: 0.98rem; font-weight: 700; color: #f3f8fd; }
   .a-divider { height: 1px; background: var(--color-line); border: 0; margin: 0; }
 }

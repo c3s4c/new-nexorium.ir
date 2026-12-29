@@ -179,7 +179,7 @@ for (const [path, marker, canonical] of mainPages) {
     const { status, text, headers } = await pub(path);
     eq(status, 200, 'status');
     assert(text.startsWith('<!DOCTYPE html>'), 'HTML5 doctype missing (quirks mode)');
-    assert(text.includes('<html lang="fa" dir="rtl">'), 'html lang/dir missing');
+    assert(/<html[^>]*\blang="fa"[^>]*\bdir="rtl"/.test(text), 'html lang/dir missing');
     assert(text.includes(marker), `expected marker "${marker}" not found`);
     const title = extractTitle(text);
     const desc = meta(text, 'name', 'description');

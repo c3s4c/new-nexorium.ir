@@ -344,9 +344,9 @@ await check('Contact form: JS validation errors, then successful AJAX submission
     document.getElementById('contact-subject').value = 'موضوع آزمایشی';
     document.getElementById('contact-message').value = 'متن پیام آزمایشی رابط کاربری';
   });
-  await page.click('[data-submit-btn]');
+  await page.click('#contact-form-el button[type="submit"]');
   await waitText('لطفاً خطاهای فرم را برطرف کنید.');
-  const errorCount = await page.$$eval('.field.has-error', (els) => els.length);
+  const errorCount = await page.$$eval('.astryx-field.has-error', (els) => els.length);
   assert(errorCount >= 2, 'expected at least 2 field errors (name + phone)');
   // now fill valid values (keyboard for one field, DOM values for the rest) and submit via the AJAX handler
   await page.click('#contact-name');
@@ -367,7 +367,7 @@ await check('Contact form: JS validation errors, then successful AJAX submission
       'contact-message': `پیام آزمایشی ارسال‌شده از فرم جاوااسکریپت برای بررسی رفتار رابط کاربری. کد ${TS}`,
     }
   );
-  await page.click('[data-submit-btn]');
+  await page.click('#contact-form-el button[type="submit"]');
   await page.waitForSelector('#contact-form-status .alert-success', { timeout: 10000 });
   const successText = await page.$eval('#contact-form-status', (el) => el.innerText);
   assert(successText.includes('پیام شما با موفقیت ثبت شد. پس از بررسی، در صورت نیاز با شما تماس خواهیم گرفت.'), 'success message text');

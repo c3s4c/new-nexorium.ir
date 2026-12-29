@@ -1,8 +1,10 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { AlertTriangle, Eye, EyeOff, KeyRound, LogIn, ShieldCheck, User } from 'lucide-react';
+import { Banner } from '@astryxdesign/core/Banner';
+import { TextInput } from '@astryxdesign/core/TextInput';
 import type { MeResponse } from '../shared/types';
 import { api, ApiError } from './api';
-import { Button, Field, Spinner } from './ui';
+import { Eye, EyeOff, KeyRound, LogIn, ShieldCheck, User } from './icons';
+import { Button, Spinner } from './ui';
 
 function BrandPanel() {
   return (
@@ -88,10 +90,23 @@ function AuthLayout({ children }: { children: ReactNode }) {
 
 function ErrorAlert({ message }: { message: string }) {
   return (
-    <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-bad/35 bg-bad/[0.08] px-3.5 py-3 text-sm leading-7 text-[#fecdd3]" role="alert">
-      <AlertTriangle className="mt-1 size-4 shrink-0" />
-      <p className="m-0">{message}</p>
+    <div className="mb-4" role="alert">
+      <Banner status="error" title={message} />
     </div>
+  );
+}
+
+function PasswordToggle({ shown, onToggle }: { shown: boolean; onToggle: () => void }) {
+  return (
+    <button
+      type="button"
+      className="a-eye-toggle"
+      onClick={onToggle}
+      aria-label={shown ? 'پنهان کردن رمز عبور' : 'نمایش رمز عبور'}
+      title={shown ? 'پنهان کردن رمز عبور' : 'نمایش رمز عبور'}
+    >
+      {shown ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+    </button>
   );
 }
 
@@ -136,50 +151,32 @@ export function LoginScreen({ onSuccess, notice }: { onSuccess: (me: MeResponse)
 
         <div className="mt-6">
           {notice ? (
-            <div className="mb-4 rounded-xl border border-accent/30 bg-accent/[0.07] px-3.5 py-3 text-sm leading-7 text-ink2" role="status">
-              {notice}
+            <div className="mb-4" role="status">
+              <Banner status="info" title={notice} />
             </div>
           ) : null}
           {error ? <ErrorAlert message={error} /> : null}
           <form onSubmit={submit} className="grid gap-4" noValidate>
-            <Field label="نام کاربری" htmlFor="login-username" error={fields.username}>
-              <div className="relative">
-                <User className="pointer-events-none absolute inset-y-0 right-3 my-auto size-4 text-muted2" />
-                <input
-                  id="login-username"
-                  className="a-input pr-9 text-left"
-                  dir="ltr"
-                  autoComplete="username"
-                  value={username}
-                  onChange={(event) => setUsername(event.target.value)}
-                  maxLength={64}
-                  autoFocus
-                />
-              </div>
-            </Field>
-            <Field label="رمز عبور" htmlFor="login-password" error={fields.password}>
-              <div className="relative">
-                <KeyRound className="pointer-events-none absolute inset-y-0 right-3 my-auto size-4 text-muted2" />
-                <input
-                  id="login-password"
-                  type={showPassword ? 'text' : 'password'}
-                  className="a-input px-10 text-left"
-                  dir="ltr"
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  maxLength={200}
-                />
-                <button
-                  type="button"
-                  className="absolute inset-y-0 left-2 my-auto grid size-8 place-items-center rounded-lg text-muted hover:bg-white/5 hover:text-ink"
-                  onClick={() => setShowPassword((v) => !v)}
-                  aria-label={showPassword ? 'پنهان کردن رمز عبور' : 'نمایش رمز عبور'}
-                >
-                  {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-                </button>
-              </div>
-            </Field>
+            <TextInput
+              id="login-username"
+              label="نام کاربری"
+              value={username}
+              onChange={(value) => setUsername(value)}
+              startIcon={<User className="size-4" />}
+              autoComplete="username"
+              status={fields.username ? { type: 'error', message: fields.username } : undefined}
+              hasAutoFocus
+            />
+            <TextInput
+              id="login-password"
+              label="رمز عبور"
+              type={showPassword ? 'text' : 'password'}
+              value={password}
+              onChange={(value) => setPassword(value)}
+              startIcon={<PasswordToggle shown={showPassword} onToggle={() => setShowPassword((v) => !v)} />}
+              autoComplete="current-password"
+              status={fields.password ? { type: 'error', message: fields.password } : undefined}
+            />
             <Button type="submit" variant="primary" size="lg" loading={busy} icon={<LogIn className="size-4" />} className="mt-1 w-full">
               ورود به پنل مدیریت
             </Button>
@@ -249,78 +246,59 @@ export function SetupScreen({ onSuccess }: { onSuccess: (me: MeResponse) => void
         <div className="mt-6">
           {error ? <ErrorAlert message={error} /> : null}
           <form onSubmit={submit} className="grid gap-4" noValidate>
-            <Field label="توکن راه‌اندازی" htmlFor="setup-token" error={fields.token} hint="همان مقدار متغیر محرمانه SETUP_TOKEN پروژه.">
-              <input
-                id="setup-token"
-                type="password"
-                className="a-input text-left"
-                dir="ltr"
-                autoComplete="off"
-                value={token}
-                onChange={(event) => setToken(event.target.value)}
-                required
-              />
-            </Field>
+            <TextInput
+              id="setup-token"
+              label="توکن راه‌اندازی"
+              type="password"
+              value={token}
+              onChange={(value) => setToken(value)}
+              startIcon={<KeyRound className="size-4" />}
+              description="همان مقدار متغیر محرمانه SETUP_TOKEN پروژه."
+              autoComplete="off"
+              isRequired
+              status={fields.token ? { type: 'error', message: fields.token } : undefined}
+            />
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="نام کاربری" htmlFor="setup-username" error={fields.username} required>
-                <input
-                  id="setup-username"
-                  className="a-input text-left"
-                  dir="ltr"
-                  autoComplete="username"
-                  value={username}
-                  onChange={(event) => setUsername(event.target.value)}
-                  maxLength={32}
-                  required
-                />
-              </Field>
-              <Field label="نام نمایشی" htmlFor="setup-display" error={fields.display_name}>
-                <input
-                  id="setup-display"
-                  className="a-input"
-                  value={displayName}
-                  onChange={(event) => setDisplayName(event.target.value)}
-                  maxLength={80}
-                  placeholder="مثلاً مدیر نکسوریوم"
-                />
-              </Field>
-            </div>
-            <Field label="رمز عبور" htmlFor="setup-password" error={fields.password} hint="حداقل ۱۲ کاراکتر، شامل حروف انگلیسی و اعداد." required>
-              <div className="relative">
-                <input
-                  id="setup-password"
-                  type={showPassword ? 'text' : 'password'}
-                  className="a-input pl-10 text-left"
-                  dir="ltr"
-                  autoComplete="new-password"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  maxLength={200}
-                  required
-                />
-                <button
-                  type="button"
-                  className="absolute inset-y-0 left-2 my-auto grid size-8 place-items-center rounded-lg text-muted hover:bg-white/5 hover:text-ink"
-                  onClick={() => setShowPassword((v) => !v)}
-                  aria-label={showPassword ? 'پنهان کردن رمز عبور' : 'نمایش رمز عبور'}
-                >
-                  {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-                </button>
-              </div>
-            </Field>
-            <Field label="تکرار رمز عبور" htmlFor="setup-confirm" error={fields.confirm} required>
-              <input
-                id="setup-confirm"
-                type={showPassword ? 'text' : 'password'}
-                className="a-input text-left"
-                dir="ltr"
-                autoComplete="new-password"
-                value={confirm}
-                onChange={(event) => setConfirm(event.target.value)}
-                maxLength={200}
-                required
+              <TextInput
+                id="setup-username"
+                label="نام کاربری"
+                value={username}
+                onChange={(value) => setUsername(value)}
+                autoComplete="username"
+                isRequired
+                status={fields.username ? { type: 'error', message: fields.username } : undefined}
               />
-            </Field>
+              <TextInput
+                id="setup-display"
+                label="نام نمایشی"
+                value={displayName}
+                onChange={(value) => setDisplayName(value)}
+                placeholder="مثلاً مدیر نکسوریوم"
+                status={fields.display_name ? { type: 'error', message: fields.display_name } : undefined}
+              />
+            </div>
+            <TextInput
+              id="setup-password"
+              label="رمز عبور"
+              type={showPassword ? 'text' : 'password'}
+              value={password}
+              onChange={(value) => setPassword(value)}
+              startIcon={<PasswordToggle shown={showPassword} onToggle={() => setShowPassword((v) => !v)} />}
+              description="حداقل ۱۲ کاراکتر، شامل حروف انگلیسی و اعداد."
+              autoComplete="new-password"
+              isRequired
+              status={fields.password ? { type: 'error', message: fields.password } : undefined}
+            />
+            <TextInput
+              id="setup-confirm"
+              label="تکرار رمز عبور"
+              type={showPassword ? 'text' : 'password'}
+              value={confirm}
+              onChange={(value) => setConfirm(value)}
+              autoComplete="new-password"
+              isRequired
+              status={fields.confirm ? { type: 'error', message: fields.confirm } : undefined}
+            />
             <Button type="submit" variant="primary" size="lg" loading={busy} icon={busy ? undefined : <ShieldCheck className="size-4" />} className="mt-1 w-full">
               ایجاد حساب مدیر و ورود
             </Button>

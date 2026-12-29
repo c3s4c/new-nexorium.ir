@@ -1,4 +1,7 @@
-/** @jsxImportSource hono/jsx */
+/** @jsxImportSource react */
+import { Button } from '@astryxdesign/core/Button';
+import { TextInput } from '@astryxdesign/core/TextInput';
+import { SvgIcon } from '../../shared/iconmcp';
 import type { BlogPost, Category, Paginated, SiteSettings, Tag } from '../../shared/types';
 import type { MarkdownResult } from '../markdown';
 import type { Crumb } from '../seo';
@@ -47,43 +50,46 @@ function BlogSidebar({
   q?: string;
 }) {
   return (
-    <aside class="blog-sidebar">
-      <div class="side-panel">
-        <h2 class="side-panel-title">
+    <aside className="blog-sidebar">
+      <div className="side-panel">
+        <h2 className="side-panel-title">
           <Icon name="search" />
           جستجو در وبلاگ
         </h2>
-        <form class="search-form search-form-stack" method="get" action="/blog" role="search">
-          <label class="sr-only" for="blog-search">
-            جستجو در مطالب
-          </label>
-          <span class="search-field">
-            <Icon name="search" />
-            <input id="blog-search" type="search" name="q" value={q ?? ''} placeholder="عبارت مورد نظر..." maxlength={100} />
-          </span>
-          <button class="btn btn-primary btn-block" type="submit">
-            جستجو
-          </button>
+        <form className="search-form search-form-stack" method="get" action="/blog" role="search">
+          <TextInput
+            id="blog-search"
+            type="search"
+            label="جستجو در مطالب"
+            isLabelHidden
+            value={q ?? ''}
+            onChange={() => undefined}
+            placeholder="عبارت مورد نظر..."
+            htmlName="q"
+            startIcon={<SvgIcon name="search" size={18} />}
+            width="100%"
+          />
+          <Button type="submit" label="جستجو" variant="primary" width="100%" />
         </form>
       </div>
 
       {categories.length ? (
-        <div class="side-panel">
-          <h2 class="side-panel-title">
+        <div className="side-panel">
+          <h2 className="side-panel-title">
             <Icon name="folder" />
             دسته‌بندی‌ها
           </h2>
-          <ul class="side-list">
+          <ul className="side-list">
             <li>
-              <a class={basePath === '/blog' && !q ? 'is-active' : ''} href="/blog">
+              <a className={basePath === '/blog' && !q ? 'is-active' : ''} href="/blog">
                 <span>همه مطالب</span>
               </a>
             </li>
             {categories.map((cat) => (
               <li>
-                <a class={activeCategorySlug === cat.slug ? 'is-active' : ''} href={`/blog/category/${cat.slug}`}>
+                <a className={activeCategorySlug === cat.slug ? 'is-active' : ''} href={`/blog/category/${cat.slug}`}>
                   <span>{cat.name}</span>
-                  <span class="side-count">{fa(categoryCounts.get(cat.id) ?? 0)}</span>
+                  <span className="side-count">{fa(categoryCounts.get(cat.id) ?? 0)}</span>
                 </a>
               </li>
             ))}
@@ -92,14 +98,14 @@ function BlogSidebar({
       ) : null}
 
       {tags.length ? (
-        <div class="side-panel">
-          <h2 class="side-panel-title">
+        <div className="side-panel">
+          <h2 className="side-panel-title">
             <Icon name="tag" />
             برچسب‌ها
           </h2>
-          <div class="tag-cloud">
+          <div className="tag-cloud">
             {tags.map((tag) => (
-              <a class={`chip chip-filter ${activeTagSlug === tag.slug ? 'is-active' : ''}`} href={`/blog/tag/${tag.slug}`}>
+              <a className={`chip chip-filter ${activeTagSlug === tag.slug ? 'is-active' : ''}`} href={`/blog/tag/${tag.slug}`}>
                 {tag.name}
               </a>
             ))}
@@ -107,9 +113,9 @@ function BlogSidebar({
         </div>
       ) : null}
 
-      <div class="side-panel side-panel-cta">
+      <div className="side-panel side-panel-cta">
         <p>ایده‌ای برای همکاری یا گفت‌وگو درباره فناوری دارید؟</p>
-        <a class="btn btn-primary btn-block" href="/contact">
+        <a className="btn btn-primary btn-block" href="/contact">
           ارتباط با نکسوریوم
           <Icon name="arrow-left" />
         </a>
@@ -154,21 +160,21 @@ export function BlogIndexPage({
   const showFeatured = !q && !activeCategory && !activeTag && data.page === 1 && data.items.length > 0 && data.items[0].is_featured === 1;
   return (
     <>
-      <section class="page-hero page-hero-compact">
-        <div class="container">
+      <section className="page-hero page-hero-compact">
+        <div className="container">
           <Breadcrumbs items={crumbs} />
-          <div class="page-hero-inner">
-            <span class="eyebrow">{eyebrow ?? 'وبلاگ نکسوریوم'}</span>
-            <h1 class="page-hero-title">{heading}</h1>
-            <p class="page-hero-desc">{description}</p>
+          <div className="page-hero-inner">
+            <span className="eyebrow">{eyebrow ?? 'وبلاگ نکسوریوم'}</span>
+            <h1 className="page-hero-title">{heading}</h1>
+            <p className="page-hero-desc">{description}</p>
           </div>
         </div>
       </section>
 
-      <section class="section section-list blog-section">
-        <div class="container blog-layout">
-          <div class="blog-main">
-            <div class="list-summary">
+      <section className="section section-list blog-section">
+        <div className="container blog-layout">
+          <div className="blog-main">
+            <div className="list-summary">
               <p>
                 {fa(data.total)} مطلب
                 {activeCategory ? ` در دسته «${activeCategory.name}»` : ''}
@@ -176,7 +182,7 @@ export function BlogIndexPage({
                 {q ? ` برای جستجوی «${q}»` : ''}
               </p>
               {q || activeCategory || activeTag ? (
-                <a class="text-link" href="/blog">
+                <a className="text-link" href="/blog">
                   مشاهده همه مطالب
                   <Icon name="x" />
                 </a>
@@ -184,14 +190,14 @@ export function BlogIndexPage({
             </div>
 
             {data.items.length ? (
-              <div class="cards-grid cards-grid-2 blog-grid">
+              <div className="cards-grid cards-grid-2 blog-grid">
                 {data.items.map((post, idx) => (
                   <PostCard post={post} eager={idx < 2} featured={showFeatured && idx === 0} />
                 ))}
               </div>
             ) : (
               <EmptyState icon="file-text" title="مطلبی یافت نشد" text="با این عبارت یا فیلتر مطلبی پیدا نشد. عبارت دیگری را امتحان کنید یا همه مطالب را مشاهده کنید.">
-                <a class="btn btn-ghost" href="/blog">
+                <a className="btn btn-ghost" href="/blog">
                   مشاهده همه مطالب
                 </a>
               </EmptyState>
@@ -243,28 +249,28 @@ export function BlogPostPage({
   crumbs.push({ name: post.title, path: `/blog/${post.slug}` });
 
   return (
-    <article class="blog-article">
-      <header class="article-head">
-        <div class="container">
+    <article className="blog-article">
+      <header className="article-head">
+        <div className="container">
           <Breadcrumbs items={crumbs} />
-          <div class="article-head-inner">
-            <div class="card-meta">
+          <div className="article-head-inner">
+            <div className="card-meta">
               {post.category_name && post.category_slug ? (
-                <a class="chip chip-link" href={`/blog/category/${post.category_slug}`}>
+                <a className="chip chip-link" href={`/blog/category/${post.category_slug}`}>
                   {post.category_name}
                 </a>
               ) : null}
-              {post.is_featured ? <span class="chip chip-accent">مطلب شاخص</span> : null}
+              {post.is_featured ? <span className="chip chip-accent">مطلب شاخص</span> : null}
             </div>
-            <h1 class="article-title">{post.title}</h1>
-            {post.excerpt ? <p class="article-excerpt">{post.excerpt}</p> : null}
+            <h1 className="article-title">{post.title}</h1>
+            {post.excerpt ? <p className="article-excerpt">{post.excerpt}</p> : null}
             <MetaRow date={post.published_at} author={post.author_name} readingMinutes={markdown.readingMinutes} />
           </div>
         </div>
       </header>
 
-      <div class="container">
-        <div class="article-cover">
+      <div className="container">
+        <div className="article-cover">
           <Cover
             imageId={post.featured_image_id}
             alt={post.featured_image_alt || post.title}
@@ -276,20 +282,20 @@ export function BlogPostPage({
         </div>
       </div>
 
-      <div class="section article-body">
-        <div class="container article-layout">
-          <div class="article-content">
-            <div class="prose" dangerouslySetInnerHTML={{ __html: markdown.html }} />
+      <div className="section article-body">
+        <div className="container article-layout">
+          <div className="article-content">
+            <div className="prose" dangerouslySetInnerHTML={{ __html: markdown.html }} />
 
             {post.tags && post.tags.length ? (
-              <div class="article-tags">
-                <span class="article-tags-label">
+              <div className="article-tags">
+                <span className="article-tags-label">
                   <Icon name="tag" />
                   برچسب‌ها:
                 </span>
-                <div class="tag-cloud">
+                <div className="tag-cloud">
                   {post.tags.map((tag) => (
-                    <a class="chip chip-filter" href={`/blog/tag/${tag.slug}`}>
+                    <a className="chip chip-filter" href={`/blog/tag/${tag.slug}`}>
                       {tag.name}
                     </a>
                   ))}
@@ -297,10 +303,10 @@ export function BlogPostPage({
               </div>
             ) : null}
 
-            <div class="article-share">
+            <div className="article-share">
               <span>این مطلب را به اشتراک بگذارید:</span>
               <a
-                class="share-btn"
+                className="share-btn"
                 href={`https://t.me/share/url?url=${encodeURIComponent(`https://nexorium.ir/blog/${post.slug}`)}&text=${encodeURIComponent(post.title)}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -309,7 +315,7 @@ export function BlogPostPage({
                 تلگرام
               </a>
               <a
-                class="share-btn"
+                className="share-btn"
                 href={`https://wa.me/?text=${encodeURIComponent(`${post.title}\nhttps://nexorium.ir/blog/${post.slug}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -320,15 +326,15 @@ export function BlogPostPage({
             </div>
           </div>
 
-          <aside class="article-aside">
-            <div class="side-panel">
-              <h2 class="side-panel-title">
+          <aside className="article-aside">
+            <div className="side-panel">
+              <h2 className="side-panel-title">
                 <Icon name="user" />
                 درباره نویسنده
               </h2>
-              <p class="author-name">{post.author_name || settings.default_author}</p>
-              <p class="author-bio">مطالب وبلاگ نکسوریوم درباره فناوری، نرم‌افزار، الکترونیک و توسعه محصولات دیجیتال است.</p>
-              <dl class="facts-list facts-compact">
+              <p className="author-name">{post.author_name || settings.default_author}</p>
+              <p className="author-bio">مطالب وبلاگ نکسوریوم درباره فناوری، نرم‌افزار، الکترونیک و توسعه محصولات دیجیتال است.</p>
+              <dl className="facts-list facts-compact">
                 <div>
                   <dt>تاریخ انتشار</dt>
                   <dd>{formatDateFa(post.published_at)}</dd>
@@ -339,9 +345,9 @@ export function BlogPostPage({
                 </div>
               </dl>
             </div>
-            <div class="side-panel side-panel-cta">
+            <div className="side-panel side-panel-cta">
               <p>پروژه یا ایده‌ای برای توسعه دارید؟</p>
-              <a class="btn btn-primary btn-block" href="/contact">
+              <a className="btn btn-primary btn-block" href="/contact">
                 شروع همکاری
                 <Icon name="arrow-left" />
               </a>
@@ -351,10 +357,10 @@ export function BlogPostPage({
       </div>
 
       {related.length ? (
-        <section class="section section-related">
-          <div class="container">
+        <section className="section section-related">
+          <div className="container">
             <SectionHead eyebrow="مطالب مرتبط" title="شاید این مطالب را هم دوست داشته باشید" action={{ href: '/blog', label: 'مشاهده همه مطالب' }} />
-            <div class="cards-grid cards-grid-3">
+            <div className="cards-grid cards-grid-3">
               {related.map((item) => (
                 <PostCard post={item} />
               ))}

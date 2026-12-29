@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { AlertTriangle, Save } from 'lucide-react';
+import { AlertTriangle, Save } from './icons';
 import type { MediaItem, SettingsKey, SiteSettings } from '../shared/types';
 import { api, ApiError } from './api';
 import { MediaPicker } from './MediaPicker';

@@ -9,7 +9,7 @@ import {
   Star,
   Trash2,
   X,
-} from 'lucide-react';
+} from './icons';
 import { ROBOTS_OPTIONS } from '../shared/constants';
 import type {
   BlogPost,

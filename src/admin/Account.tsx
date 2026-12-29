@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { KeyRound, Laptop, LogOut, Save, ShieldCheck, UserCog } from 'lucide-react';
+import { KeyRound, Laptop, LogOut, Save, ShieldCheck, UserCog } from './icons';
 import type { AdminProfile } from '../shared/types';
 import { api, ApiError, formatDateFa } from './api';
 import { Button, ErrorBox, Field, PageHeader, SectionCard, Skeleton, toast } from './ui';

@@ -14,7 +14,7 @@ import {
   Plus,
   Settings,
   Sparkles,
-} from 'lucide-react';
+} from './icons';
 import type { AdminProfile, DashboardData, MessageStatus } from '../shared/types';
 import { api, ApiError, formatDateFa } from './api';
 import { Button, ErrorBox, LoadingBlock, PageHeader, StatusBadge, toast } from './ui';

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AlertTriangle, Check, ImagePlus, Link2, Search, Upload } from 'lucide-react';
+import { AlertTriangle, Check, ImagePlus, Link2, Search, Upload } from './icons';
 import { MEDIA_MAX_BYTES } from '../shared/constants';
 import type { MediaItem, Paginated } from '../shared/types';
 import { api, ApiError, formatBytes } from './api';

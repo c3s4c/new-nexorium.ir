@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { FolderKanban, Pencil, Plus, Tags, Trash2 } from 'lucide-react';
+import { FolderKanban, Pencil, Plus, Tags, Trash2 } from './icons';
 import type { Category, CategoryKind, Tag } from '../shared/types';
 import { api, ApiError, fallbackSlug, formatDateFa, slugify } from './api';
 import { Button, ConfirmDialog, EmptyState, ErrorBox, Field, Modal, PageHeader, cx, toast } from './ui';

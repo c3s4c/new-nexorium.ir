@@ -13,7 +13,7 @@ import {
   Tags,
   UserCog,
   X,
-} from 'lucide-react';
+} from './icons';
 import type { AdminProfile, MeResponse, SetupStatus } from '../shared/types';
 import { api, setCsrfToken, setUnauthorizedHandler } from './api';
 import { AccountPage } from './Account';

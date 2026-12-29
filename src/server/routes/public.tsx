@@ -1,4 +1,4 @@
-/** @jsxImportSource hono/jsx */
+/** @jsxImportSource react */
 import type { Context } from 'hono';
 import { Hono } from 'hono';
 import { SITE_URL } from '../../shared/constants';

@@ -15,7 +15,7 @@ import {
   Quote,
   Table,
   AlertTriangle,
-} from 'lucide-react';
+} from './icons';
 import { api, ApiError } from './api';
 import { cx, Spinner } from './ui';
 

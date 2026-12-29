@@ -11,7 +11,7 @@ import {
   Search,
   Star,
   Trash2,
-} from 'lucide-react';
+} from './icons';
 import type { BlogPost, Category, CategoryKind, ContentStatus, PageItem, Paginated, Product, Project } from '../shared/types';
 import { api, ApiError, formatDateFa } from './api';
 import {

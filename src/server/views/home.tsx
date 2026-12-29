@@ -1,14 +1,10 @@
-/** @jsxImportSource hono/jsx */
+/** @jsxImportSource react */
+import { Heading } from '@astryxdesign/core/Heading';
+import { Text } from '@astryxdesign/core/Text';
 import type { BlogPost, Product, Project, SiteSettings } from '../../shared/types';
 import { ABOUT_PARAGRAPHS, DIVISIONS, HERO_PARAGRAPHS, PRINCIPLES } from '../content';
 import { HERO_SVG } from '../icons';
-import {
-  CtaSection,
-  PostCard,
-  ProductCard,
-  ProjectCard,
-  SectionHead,
-} from './components';
+import { CtaSection, PostCard, ProductCard, ProjectCard, SectionHead } from './components';
 import { Icon } from './layout';
 
 export interface HomeData {
@@ -22,31 +18,35 @@ export function HomePage({ settings, products, projects, posts }: HomeData) {
   return (
     <>
       {/* A — Hero */}
-      <section class="hero">
-        <div class="container hero-grid">
-          <div class="hero-content">
-            <span class="eyebrow hero-eyebrow">
-              <span class="pulse-dot" aria-hidden="true" />
+      <section className="hero">
+        <div className="container hero-grid">
+          <div className="hero-content">
+            <span className="eyebrow hero-eyebrow">
+              <span className="pulse-dot" aria-hidden="true" />
               مجموعه فناوری نکسوریوم
             </span>
-            <h1 class="hero-title">
-              <span class="hero-title-en" dir="ltr" lang="en">
+            <Heading level={1} className="hero-title">
+              <span className="hero-title-en" dir="ltr" lang="en">
                 Technology Beyond Limits.
               </span>
-              <span class="hero-title-fa">توسعه فناوری، خلق راهکار، ساخت آینده.</span>
-            </h1>
-            <p class="hero-lead">{HERO_PARAGRAPHS[0]}</p>
-            <p class="hero-text">{HERO_PARAGRAPHS[1]}</p>
-            <div class="hero-actions">
-              <a class="btn btn-primary btn-lg" href="/services">
+              <span className="hero-title-fa">توسعه فناوری، خلق راهکار، ساخت آینده.</span>
+            </Heading>
+            <Text as="p" type="large" className="hero-lead">
+              {HERO_PARAGRAPHS[0]}
+            </Text>
+            <Text as="p" className="hero-text" color="secondary">
+              {HERO_PARAGRAPHS[1]}
+            </Text>
+            <div className="hero-actions">
+              <a className="btn btn-primary btn-lg" href="/services">
                 مشاهده حوزه‌های فعالیت
                 <Icon name="arrow-left" />
               </a>
-              <a class="btn btn-ghost btn-lg" href="/contact">
+              <a className="btn btn-ghost btn-lg" href="/contact">
                 شروع همکاری
               </a>
             </div>
-            <dl class="hero-facts">
+            <dl className="hero-facts">
               <div>
                 <dt>۴ حوزه تخصصی</dt>
                 <dd>نرم‌افزار، الکترونیک، خودرو و موبایل</dd>
@@ -61,64 +61,70 @@ export function HomePage({ settings, products, projects, posts }: HomeData) {
               </div>
             </dl>
           </div>
-          <div class="hero-visual" dangerouslySetInnerHTML={{ __html: HERO_SVG }} />
+          <div className="hero-visual" dangerouslySetInnerHTML={{ __html: HERO_SVG }} />
         </div>
       </section>
 
       {/* B — About Nexorium */}
-      <section class="section section-about" id="about">
-        <div class="container about-grid">
-          <div class="about-head">
-            <span class="eyebrow">درباره نکسوریوم</span>
-            <h2 class="section-title">فناوری، در مسیر ایده تا اجرا</h2>
-            <a class="text-link about-more" href="/about">
+      <section className="section section-about" id="about">
+        <div className="container about-grid">
+          <div className="about-head">
+            <span className="eyebrow">درباره نکسوریوم</span>
+            <Heading level={2} className="section-title">
+              فناوری، در مسیر ایده تا اجرا
+            </Heading>
+            <a className="text-link about-more" href="/about">
               آشنایی بیشتر با نکسوریوم
               <Icon name="arrow-left" />
             </a>
           </div>
-          <div class="about-text">
+          <div className="about-text">
             {ABOUT_PARAGRAPHS.map((p) => (
-              <p>{p}</p>
+              <Text as="p" key={p}>
+                {p}
+              </Text>
             ))}
           </div>
         </div>
       </section>
 
       {/* C — Main Divisions */}
-      <section class="section section-divisions" id="divisions">
-        <div class="container">
+      <section className="section section-divisions" id="divisions">
+        <div className="container">
           <SectionHead
             eyebrow="خدمات و تخصص‌ها"
             title="حوزه‌های تخصصی نکسوریوم"
             description="هر حوزه تخصصی نکسوریوم بر بخشی از زنجیره فناوری تمرکز دارد و در کنار یکدیگر، راهکارهای یکپارچه‌ای برای افراد و کسب‌وکارها شکل می‌دهند."
             action={{ href: '/services', label: 'مشاهده همه خدمات' }}
           />
-          <div class="divisions-grid">
+          <div className="divisions-grid">
             {DIVISIONS.map((division) => (
-              <article class={`division-card ${division.theme}`}>
-                <div class="division-head">
-                  <span class="division-ico">
+              <article key={division.slug} className={`division-card ${division.theme}`}>
+                <div className="division-head">
+                  <span className="division-ico">
                     <Icon name={division.icon} />
                   </span>
-                  <div class="division-brand-wrap">
-                    <span class="division-brand" dir="ltr">
+                  <div className="division-brand-wrap">
+                    <span className="division-brand" dir="ltr">
                       {division.brand}
                     </span>
-                    {division.slug === 'nexo-service' ? <span class="division-sub">زیرمجموعه تخصصی نکسوریوم</span> : null}
+                    {division.slug === 'nexo-service' ? <span className="division-sub">زیرمجموعه تخصصی نکسوریوم</span> : null}
                   </div>
                 </div>
-                <h3 class="division-title">{division.title}</h3>
-                <p class="division-desc">{division.description}</p>
-                <ul class="division-services">
+                <Heading level={3} className="division-title">
+                  {division.title}
+                </Heading>
+                <p className="division-desc">{division.description}</p>
+                <ul className="division-services">
                   {division.services.map((service) => (
-                    <li>
+                    <li key={service}>
                       <Icon name="check" />
                       <span dir={/^[A-Za-z]/.test(service) ? 'ltr' : undefined}>{service}</span>
                     </li>
                   ))}
                 </ul>
-                <div class="division-foot">
-                  <a class="text-link" href={division.path}>
+                <div className="division-foot">
+                  <a className="text-link" href={division.path}>
                     مشاهده جزئیات
                     <Icon name="arrow-left" />
                   </a>
@@ -130,8 +136,8 @@ export function HomePage({ settings, products, projects, posts }: HomeData) {
       </section>
 
       {/* D — Products */}
-      <section class="section section-products" id="products">
-        <div class="container">
+      <section className="section section-products" id="products">
+        <div className="container">
           <SectionHead
             eyebrow="محصولات"
             title="محصولات و تجهیزات نکسوریوم"
@@ -139,20 +145,20 @@ export function HomePage({ settings, products, projects, posts }: HomeData) {
             action={{ href: '/products', label: 'مشاهده همه محصولات' }}
           />
           {products.length ? (
-            <div class="cards-grid cards-grid-3">
+            <div className="cards-grid cards-grid-3">
               {products.map((product) => (
-                <ProductCard product={product} />
+                <ProductCard key={product.id} product={product} />
               ))}
             </div>
           ) : (
-            <p class="section-empty">به‌زودی محصولات جدیدی در این بخش معرفی خواهد شد.</p>
+            <p className="section-empty">به‌زودی محصولات جدیدی در این بخش معرفی خواهد شد.</p>
           )}
         </div>
       </section>
 
       {/* E — Projects */}
-      <section class="section section-projects" id="projects">
-        <div class="container">
+      <section className="section section-projects" id="projects">
+        <div className="container">
           <SectionHead
             eyebrow="پروژه‌ها"
             title="پروژه‌ها و محصولات دیجیتال"
@@ -160,20 +166,20 @@ export function HomePage({ settings, products, projects, posts }: HomeData) {
             action={{ href: '/projects', label: 'مشاهده همه پروژه‌ها' }}
           />
           {projects.length ? (
-            <div class="cards-grid cards-grid-3">
+            <div className="cards-grid cards-grid-3">
               {projects.map((project) => (
-                <ProjectCard project={project} />
+                <ProjectCard key={project.id} project={project} />
               ))}
             </div>
           ) : (
-            <p class="section-empty">پروژه‌های نکسوریوم به‌زودی در این بخش معرفی می‌شوند.</p>
+            <p className="section-empty">پروژه‌های نکسوریوم به‌زودی در این بخش معرفی می‌شوند.</p>
           )}
         </div>
       </section>
 
       {/* F — Blog */}
-      <section class="section section-blog" id="blog">
-        <div class="container">
+      <section className="section section-blog" id="blog">
+        <div className="container">
           <SectionHead
             eyebrow="وبلاگ"
             title="وبلاگ نکسوریوم"
@@ -181,32 +187,32 @@ export function HomePage({ settings, products, projects, posts }: HomeData) {
             action={{ href: '/blog', label: 'مشاهده همه مطالب' }}
           />
           {posts.length ? (
-            <div class="cards-grid cards-grid-3">
+            <div className="cards-grid cards-grid-3">
               {posts.map((post) => (
-                <PostCard post={post} />
+                <PostCard key={post.id} post={post} />
               ))}
             </div>
           ) : (
-            <p class="section-empty">به‌زودی مطالب تازه‌ای در وبلاگ نکسوریوم منتشر خواهد شد.</p>
+            <p className="section-empty">به‌زودی مطالب تازه‌ای در وبلاگ نکسوریوم منتشر خواهد شد.</p>
           )}
         </div>
       </section>
 
       {/* G — Why Nexorium */}
-      <section class="section section-why" id="why">
-        <div class="container">
+      <section className="section section-why" id="why">
+        <div className="container">
           <SectionHead
             eyebrow="رویکرد ما"
             title="چرا نکسوریوم؟"
             description="اصولی که مسیر طراحی، توسعه و ارائه راهکارها را در نکسوریوم شکل می‌دهند."
           />
-          <div class="why-grid">
+          <div className="why-grid">
             {PRINCIPLES.map((principle) => (
-              <article class="why-card">
-                <span class="why-ico">
+              <article key={principle.title} className="why-card">
+                <span className="why-ico">
                   <Icon name={principle.icon} />
                 </span>
-                <h3>{principle.title}</h3>
+                <Heading level={3}>{principle.title}</Heading>
                 <p>{principle.description}</p>
               </article>
             ))}

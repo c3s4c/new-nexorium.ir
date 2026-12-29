@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Copy, ExternalLink, ImagePlus, Images, Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import { Copy, ExternalLink, ImagePlus, Images, Pencil, Plus, Search, Trash2 } from './icons';
 import type { MediaItem, Paginated } from '../shared/types';
 import { api, ApiError, formatBytes, formatDateFa } from './api';
 import { MediaAddModal } from './MediaPicker';

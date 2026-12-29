@@ -1,14 +1,20 @@
-/** @jsxImportSource hono/jsx */
-import type { Child } from 'hono/jsx';
+/** @jsxImportSource react */
+import type { ReactElement, ReactNode } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import type { SiteSettings } from '../../shared/types';
+import { SvgIcon } from '../../shared/iconmcp';
 import { DIVISIONS } from '../content';
-import { N_MARK_SVG, svgIcon } from '../icons';
+import { N_MARK_SVG } from '../icons';
 import type { MetaTags } from '../seo';
 import { faYear } from '../seo';
 import { serializeJsonLd } from '../util';
 
 export function Icon({ name, cls = '' }: { name: string; cls?: string }) {
-  return <span class={`ico ${cls}`.trim()} dangerouslySetInnerHTML={{ __html: svgIcon(name) }} />;
+  return (
+    <span className={`ico ${cls}`.trim()}>
+      <SvgIcon name={name} size="1em" />
+    </span>
+  );
 }
 
 export interface FooterPageLink {
@@ -62,50 +68,54 @@ function isActive(currentPath: string, href: string): boolean {
 
 function Header({ settings, currentPath }: { settings: SiteSettings; currentPath: string }) {
   return (
-    <header class="site-header" id="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="/">
+    <header className="site-header" id="site-header">
+      <div className="container header-inner">
+        <a className="brand" href="/">
           {settings.logo_media_id ? (
-            <img class="brand-logo" src={`/media/${settings.logo_media_id}`} alt={settings.site_name} width="160" height="44" />
+            <img className="brand-logo" src={`/media/${settings.logo_media_id}`} alt={settings.site_name} width={160} height={44} />
           ) : (
             <>
-              <span class="brand-mark" dangerouslySetInnerHTML={{ __html: N_MARK_SVG }} />
-              <span class="brand-text">
-                <span class="brand-en" dir="ltr">
+              <span className="brand-mark" dangerouslySetInnerHTML={{ __html: N_MARK_SVG }} />
+              <span className="brand-text">
+                <span className="brand-en" dir="ltr">
                   {settings.brand_name_en}
                 </span>
-                <span class="brand-fa">{settings.site_name}</span>
+                <span className="brand-fa">{settings.site_name}</span>
               </span>
             </>
           )}
         </a>
 
-        <nav class="main-nav" aria-label="ناوبری اصلی">
-          <ul class="nav-list">
+        <nav className="main-nav" aria-label="ناوبری اصلی">
+          <ul className="nav-list">
             {NAV_ITEMS.map((item) => (
-              <li class={item.children ? 'has-sub' : ''}>
-                <a href={item.href} class={isActive(currentPath, item.href) ? 'active' : ''} aria-current={isActive(currentPath, item.href) ? 'page' : undefined}>
+              <li key={item.href} className={item.children ? 'has-sub' : ''}>
+                <a
+                  href={item.href}
+                  className={isActive(currentPath, item.href) ? 'active' : ''}
+                  aria-current={isActive(currentPath, item.href) ? 'page' : undefined}
+                >
                   {item.label}
                   {item.children ? <Icon name="chevron-down" cls="nav-caret" /> : null}
                 </a>
                 {item.children ? (
-                  <ul class="submenu">
+                  <ul className="submenu">
                     {DIVISIONS.map((d) => (
-                      <li>
-                        <a href={d.path} class={currentPath === d.path ? 'active' : ''}>
-                          <span class={`submenu-ico ${d.theme.includes('nexo') ? 'is-nexo' : ''}`}>
+                      <li key={d.slug}>
+                        <a href={d.path} className={currentPath === d.path ? 'active' : ''}>
+                          <span className={`submenu-ico ${d.theme.includes('nexo') ? 'is-nexo' : ''}`}>
                             <Icon name={d.icon} />
                           </span>
-                          <span class="submenu-text">
-                            <span class="submenu-brand" dir="ltr">
+                          <span className="submenu-text">
+                            <span className="submenu-brand" dir="ltr">
                               {d.brand}
                             </span>
-                            <span class="submenu-title">{d.title}</span>
+                            <span className="submenu-title">{d.title}</span>
                           </span>
                         </a>
                       </li>
                     ))}
-                    <li class="submenu-all">
+                    <li className="submenu-all">
                       <a href="/services">
                         مشاهده همه حوزه‌ها <Icon name="arrow-left" />
                       </a>
@@ -117,38 +127,38 @@ function Header({ settings, currentPath }: { settings: SiteSettings; currentPath
           </ul>
         </nav>
 
-        <div class="header-actions">
-          <a class="btn btn-primary btn-sm" href="/contact">
+        <div className="header-actions">
+          <a className="btn btn-primary btn-sm" href="/contact">
             شروع همکاری
           </a>
         </div>
 
-        <details class="mobile-nav" id="mobile-nav">
+        <details className="mobile-nav" id="mobile-nav">
           <summary aria-label="باز کردن منوی ناوبری">
             <Icon name="menu" cls="menu-open" />
             <Icon name="x" cls="menu-close" />
             <span>منو</span>
           </summary>
-          <div class="mobile-nav-panel">
-            <ul class="mobile-nav-list">
+          <div className="mobile-nav-panel">
+            <ul className="mobile-nav-list">
               {NAV_ITEMS.filter((i) => !i.children).map((item) => (
-                <li>
-                  <a href={item.href} class={isActive(currentPath, item.href) ? 'active' : ''}>
+                <li key={item.href}>
+                  <a href={item.href} className={isActive(currentPath, item.href) ? 'active' : ''}>
                     {item.label}
                     <Icon name="chevron-left" />
                   </a>
                 </li>
               ))}
             </ul>
-            <div class="mobile-nav-group">
-              <a class="mobile-group-title" href="/services">
+            <div className="mobile-nav-group">
+              <a className="mobile-group-title" href="/services">
                 خدمات و تخصص‌ها
               </a>
               <ul>
                 {DIVISIONS.map((d) => (
-                  <li>
-                    <a href={d.path} class={currentPath === d.path ? 'active' : ''}>
-                      <span class="submenu-ico">
+                  <li key={d.slug}>
+                    <a href={d.path} className={currentPath === d.path ? 'active' : ''}>
+                      <span className="submenu-ico">
                         <Icon name={d.icon} />
                       </span>
                       <span>{d.brand}</span>
@@ -157,7 +167,7 @@ function Header({ settings, currentPath }: { settings: SiteSettings; currentPath
                 ))}
               </ul>
             </div>
-            <a class="btn btn-primary btn-block" href="/contact">
+            <a className="btn btn-primary btn-block" href="/contact">
               شروع همکاری
             </a>
           </div>
@@ -170,26 +180,26 @@ function Header({ settings, currentPath }: { settings: SiteSettings; currentPath
 function Footer({ settings, footerPages }: { settings: SiteSettings; footerPages: FooterPageLink[] }) {
   const socials = getSocialLinks(settings);
   return (
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <a class="brand" href="/">
-              <span class="brand-mark" dangerouslySetInnerHTML={{ __html: N_MARK_SVG }} />
-              <span class="brand-text">
-                <span class="brand-en" dir="ltr">
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <a className="brand" href="/">
+              <span className="brand-mark" dangerouslySetInnerHTML={{ __html: N_MARK_SVG }} />
+              <span className="brand-text">
+                <span className="brand-en" dir="ltr">
                   {settings.brand_name_en}
                 </span>
-                <span class="brand-fa">{settings.site_name}</span>
+                <span className="brand-fa">{settings.site_name}</span>
               </span>
             </a>
-            <p class="footer-desc">{settings.footer_description}</p>
-            <p class="footer-slogan" dir="ltr" lang="en">
+            <p className="footer-desc">{settings.footer_description}</p>
+            <p className="footer-slogan" dir="ltr" lang="en">
               {settings.slogan_en}
             </p>
-            <ul class="social-list" aria-label="شبکه‌های اجتماعی و راه‌های ارتباطی">
+            <ul className="social-list" aria-label="شبکه‌های اجتماعی و راه‌های ارتباطی">
               {socials.map((s) => (
-                <li>
+                <li key={s.key}>
                   <a
                     href={s.href}
                     aria-label={s.label}
@@ -203,9 +213,9 @@ function Footer({ settings, footerPages }: { settings: SiteSettings; footerPages
             </ul>
           </div>
 
-          <div class="footer-col">
-            <h2 class="footer-title">دسترسی سریع</h2>
-            <ul class="footer-links">
+          <div className="footer-col">
+            <h2 className="footer-title">دسترسی سریع</h2>
+            <ul className="footer-links">
               <li>
                 <a href="/">صفحه اصلی</a>
               </li>
@@ -225,27 +235,27 @@ function Footer({ settings, footerPages }: { settings: SiteSettings; footerPages
                 <a href="/contact">ارتباط با ما</a>
               </li>
               {footerPages.map((p) => (
-                <li>
+                <li key={p.slug}>
                   <a href={`/${p.slug}`}>{p.title}</a>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div class="footer-col">
-            <h2 class="footer-title">حوزه‌های تخصصی</h2>
-            <ul class="footer-links">
+          <div className="footer-col">
+            <h2 className="footer-title">حوزه‌های تخصصی</h2>
+            <ul className="footer-links">
               {DIVISIONS.map((d) => (
-                <li>
+                <li key={d.slug}>
                   <a href={d.path}>{d.title}</a>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div class="footer-col">
-            <h2 class="footer-title">ارتباط با نکسوریوم</h2>
-            <ul class="footer-links footer-contact">
+          <div className="footer-col">
+            <h2 className="footer-title">ارتباط با نکسوریوم</h2>
+            <ul className="footer-links footer-contact">
               {settings.phone ? (
                 <li>
                   <a href={`tel:${settings.phone}`} dir="ltr">
@@ -257,7 +267,7 @@ function Footer({ settings, footerPages }: { settings: SiteSettings; footerPages
               {socials
                 .filter((s) => s.key !== 'phone')
                 .map((s) => (
-                  <li>
+                  <li key={s.key}>
                     <a href={s.href} target="_blank" rel="noopener noreferrer">
                       <Icon name={s.icon} />
                       <span>{s.label}</span>
@@ -265,15 +275,15 @@ function Footer({ settings, footerPages }: { settings: SiteSettings; footerPages
                   </li>
                 ))}
             </ul>
-            <p class="footer-tagline">{settings.tagline_fa}</p>
+            <p className="footer-tagline">{settings.tagline_fa}</p>
           </div>
         </div>
 
-        <div class="footer-bottom">
+        <div className="footer-bottom">
           <p>
             © {faYear()} {settings.site_name} — {settings.copyright_text}
           </p>
-          <p class="footer-built">
+          <p className="footer-built">
             <span dir="ltr">{settings.brand_name_en}</span> · <span dir="ltr">{settings.slogan_en}</span>
           </p>
         </div>
@@ -289,27 +299,27 @@ export interface LayoutProps {
   footerPages: FooterPageLink[];
   jsonLd?: Array<Record<string, unknown>>;
   bodyClass?: string;
-  children: Child;
+  children: ReactNode;
 }
 
-/** Hono JSX does not emit a doctype on its own; standard mode requires it explicitly. */
-export function withDoctype(doc: unknown): string {
-  return `<!DOCTYPE html>${String(doc)}`;
+/** React renders the element tree to static HTML; the doctype is prefixed explicitly. */
+export function withDoctype(doc: ReactElement): string {
+  return `<!DOCTYPE html>${renderToStaticMarkup(doc)}`;
 }
 
 export function Layout({ settings, meta, currentPath, footerPages, jsonLd = [], bodyClass = '', children }: LayoutProps) {
   const faviconHref = settings.favicon_media_id ? `/media/${settings.favicon_media_id}` : '/favicon.svg';
   const appleIconHref = settings.favicon_media_id ? faviconHref : '/apple-touch-icon.png';
   return (
-    <html lang="fa" dir="rtl">
+    <html lang="fa" dir="rtl" data-theme="dark" data-astryx-theme="nexorium" data-astryx-theme-colors="">
       <head>
-        <meta charset="utf-8" />
+        <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{meta.title}</title>
         <meta name="description" content={meta.description} />
         <meta name="robots" content={meta.robots} />
         <link rel="canonical" href={meta.canonical} />
-        <meta name="theme-color" content="#070b12" />
+        <meta name="theme-color" content="#060a11" />
         <meta name="color-scheme" content="dark" />
 
         <meta property="og:locale" content="fa_IR" />
@@ -341,17 +351,20 @@ export function Layout({ settings, meta, currentPath, footerPages, jsonLd = [], 
         <link rel="apple-touch-icon" href={appleIconHref} />
         <link rel="manifest" href="/site.webmanifest" />
 
-        <link rel="preload" href="/fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
-        <link rel="preload" href="/fonts/vazirmatn-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+        <link rel="preload" href="/fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/vazirmatn-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="/css/astryx-reset.css" />
+        <link rel="stylesheet" href="/css/astryx.css" />
+        <link rel="stylesheet" href="/css/nexorium.css" />
         <link rel="stylesheet" href="/css/site.css" />
         <link rel="alternate" type="application/rss+xml" title={`وبلاگ ${settings.site_name}`} href="/rss.xml" />
 
-        {jsonLd.map((obj) => (
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(obj) }} />
+        {jsonLd.map((obj, idx) => (
+          <script key={idx} type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(obj) }} />
         ))}
       </head>
-      <body class={bodyClass}>
-        <a class="skip-link" href="#main">
+      <body className={bodyClass}>
+        <a className="skip-link" href="#main">
           پرش به محتوای اصلی
         </a>
         <Header settings={settings} currentPath={currentPath} />

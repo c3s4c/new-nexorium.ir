@@ -1,30 +1,26 @@
-import { useCallback, useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
-import {
-  AlertTriangle,
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  ImageOff,
-  Info,
-  Loader2,
-  RefreshCw,
-  X,
-  XCircle,
-} from 'lucide-react';
+import { useCallback, useEffect, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { Badge } from '@astryxdesign/core/Badge';
+import { Banner } from '@astryxdesign/core/Banner';
+import { Button as AstryxButton } from '@astryxdesign/core/Button';
+import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog';
+import { EmptyState as AstryxEmptyState } from '@astryxdesign/core/EmptyState';
+import { Heading } from '@astryxdesign/core/Heading';
+import { Layout, LayoutContent, LayoutFooter } from '@astryxdesign/core/Layout';
+import { Pagination as AstryxPagination } from '@astryxdesign/core/Pagination';
+import { Skeleton as AstryxSkeleton } from '@astryxdesign/core/Skeleton';
+import { Spinner as AstryxSpinner } from '@astryxdesign/core/Spinner';
+import { Text } from '@astryxdesign/core/Text';
+import { useToast } from '@astryxdesign/core/Toast';
+import { AlertTriangle, ImageOff, Info, RefreshCw } from './icons';
 
 export function cx(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(' ');
 }
 
 // ---------------------------------------------------------------------------
-// Toasts (global event bus, no provider needed)
+// Toasts (global event bus backed by the Astryx Toast system)
 // ---------------------------------------------------------------------------
 type ToastKind = 'success' | 'error' | 'info';
-interface ToastItem {
-  id: number;
-  kind: ToastKind;
-  message: string;
-}
 const TOAST_EVENT = 'nex-toast';
 
 export function toast(message: string, kind: ToastKind = 'success'): void {
@@ -32,58 +28,26 @@ export function toast(message: string, kind: ToastKind = 'success'): void {
 }
 
 export function Toaster() {
-  const [items, setItems] = useState<ToastItem[]>([]);
-  const counter = useRef(0);
+  const showToast = useToast();
   useEffect(() => {
     const handler = (event: Event) => {
       const detail = (event as CustomEvent<{ message: string; kind: ToastKind }>).detail;
-      const id = ++counter.current;
-      setItems((prev) => [...prev.slice(-3), { id, kind: detail.kind, message: detail.message }]);
-      window.setTimeout(() => {
-        setItems((prev) => prev.filter((t) => t.id !== id));
-      }, detail.kind === 'error' ? 6000 : 3800);
+      if (!detail?.message) return;
+      showToast({
+        body: detail.message,
+        type: detail.kind === 'error' ? 'error' : 'info',
+        isAutoHide: detail.kind !== 'error',
+        autoHideDuration: detail.kind === 'error' ? 6000 : 3800,
+      });
     };
     window.addEventListener(TOAST_EVENT, handler);
     return () => window.removeEventListener(TOAST_EVENT, handler);
-  }, []);
-
-  return (
-    <div className="fixed bottom-4 left-4 z-[100] flex w-[min(92vw,380px)] flex-col gap-2" aria-live="polite">
-      {items.map((item) => (
-        <div
-          key={item.id}
-          className={cx(
-            'a-card flex items-start gap-2.5 px-4 py-3 text-sm leading-7 shadow-2xl',
-            item.kind === 'success' && 'border-ok/40',
-            item.kind === 'error' && 'border-bad/45',
-            item.kind === 'info' && 'border-line2'
-          )}
-          role="status"
-        >
-          {item.kind === 'success' ? (
-            <CheckCircle2 className="mt-1 size-4 shrink-0 text-ok" />
-          ) : item.kind === 'error' ? (
-            <XCircle className="mt-1 size-4 shrink-0 text-bad" />
-          ) : (
-            <Info className="mt-1 size-4 shrink-0 text-accent" />
-          )}
-          <span className="min-w-0 flex-1 break-words text-ink2">{item.message}</span>
-          <button
-            type="button"
-            className="shrink-0 rounded-md p-1 text-muted2 hover:bg-white/5 hover:text-ink"
-            onClick={() => setItems((prev) => prev.filter((t) => t.id !== item.id))}
-            aria-label="بستن"
-          >
-            <X className="size-3.5" />
-          </button>
-        </div>
-      ))}
-    </div>
-  );
+  }, [showToast]);
+  return null;
 }
 
 // ---------------------------------------------------------------------------
-// Buttons
+// Buttons (Astryx Button)
 // ---------------------------------------------------------------------------
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'ghost' | 'subtle' | 'danger' | 'danger-solid';
@@ -93,27 +57,26 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export function Button({ variant = 'ghost', size = 'md', loading = false, icon, children, className, disabled, type = 'button', ...rest }: ButtonProps) {
+  const text = typeof children === 'string' ? children : typeof children === 'number' ? String(children) : '';
+  const isIconOnly = size === 'icon';
+  const astryxVariant = variant === 'primary' ? 'primary' : variant === 'danger' || variant === 'danger-solid' ? 'destructive' : variant === 'ghost' || variant === 'subtle' ? 'ghost' : 'secondary';
+  const astryxSize = size === 'sm' ? 'sm' : size === 'lg' ? 'lg' : 'md';
+  const ariaLabel = typeof (rest as Record<string, unknown>)['aria-label'] === 'string' ? String((rest as Record<string, unknown>)['aria-label']) : '';
   return (
-    <button
+    <AstryxButton
       type={type}
-      className={cx(
-        'a-btn',
-        variant === 'primary' && 'a-btn-primary',
-        variant === 'ghost' && 'a-btn-ghost',
-        variant === 'subtle' && 'a-btn-subtle',
-        variant === 'danger' && 'a-btn-danger',
-        variant === 'danger-solid' && 'a-btn-danger-solid',
-        size === 'sm' && 'a-btn-sm',
-        size === 'lg' && 'a-btn-lg',
-        size === 'icon' && 'a-btn-icon',
-        className
-      )}
-      disabled={disabled || loading}
+      label={isIconOnly ? ariaLabel || 'button' : text || ariaLabel || 'button'}
+      variant={astryxVariant}
+      size={astryxSize}
+      isIconOnly={isIconOnly}
+      isLoading={loading}
+      isDisabled={disabled || loading}
+      icon={icon}
+      className={cx('a-btn-astryx', className)}
       {...rest}
     >
-      {loading ? <Loader2 className="size-4 animate-spin" /> : icon}
-      {children}
-    </button>
+      {isIconOnly ? undefined : children}
+    </AstryxButton>
   );
 }
 
@@ -171,8 +134,16 @@ export function SectionCard({
       {title || actions ? (
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
-            {title ? <h2 className="a-card-title">{title}</h2> : null}
-            {description ? <p className="a-hint mt-1">{description}</p> : null}
+            {title ? (
+              <Heading level={2} className="a-card-title">
+                {title}
+              </Heading>
+            ) : null}
+            {description ? (
+              <Text as="p" className="a-hint mt-1">
+                {description}
+              </Text>
+            ) : null}
           </div>
           {actions}
         </div>
@@ -183,7 +154,7 @@ export function SectionCard({
 }
 
 // ---------------------------------------------------------------------------
-// Modal & confirm dialog
+// Modal & confirm dialog (Astryx Dialog + Layout)
 // ---------------------------------------------------------------------------
 export function Modal({
   open,
@@ -200,49 +171,39 @@ export function Modal({
   size?: 'md' | 'lg' | 'xl';
   footer?: ReactNode;
 }) {
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [open, onClose]);
-
-  if (!open) return null;
+  const width = size === 'xl' ? 1080 : size === 'lg' ? 920 : 560;
   return (
-    <div
-      className="a-overlay"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
+    <Dialog
+      isOpen={open}
+      onOpenChange={(isOpen) => {
+        if (!isOpen) onClose();
       }}
+      width={width}
+      maxHeight="86dvh"
+      purpose="form"
+      className={cx('a-modal', size === 'lg' && 'a-modal-lg', size === 'xl' && 'a-modal-xl')}
     >
-      <div
-        className={cx('a-modal', size === 'lg' && 'a-modal-lg', size === 'xl' && 'a-modal-xl')}
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-      >
-        <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
-          <h2 className="text-base font-bold text-ink">{title}</h2>
-          <button
-            type="button"
-            onClick={onClose}
-            className="grid size-8 place-items-center rounded-lg text-muted hover:bg-white/5 hover:text-ink"
-            aria-label="بستن"
-          >
-            <X className="size-4" />
-          </button>
-        </div>
-        <div className="px-5 py-4">{children}</div>
-        {footer ? <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line px-5 py-3.5">{footer}</div> : null}
-      </div>
-    </div>
+      <Layout
+        height="auto"
+        header={
+          <DialogHeader
+            title={title}
+            hasDivider
+            onOpenChange={(isOpen) => {
+              if (!isOpen) onClose();
+            }}
+          />
+        }
+        content={<LayoutContent>{children}</LayoutContent>}
+        footer={
+          footer ? (
+            <LayoutFooter hasDivider>
+              <div className="a-modal-footer">{footer}</div>
+            </LayoutFooter>
+          ) : undefined
+        }
+      />
+    </Dialog>
   );
 }
 
@@ -293,16 +254,11 @@ export function ConfirmDialog({
 // Status, pagination, empty/error/skeleton states
 // ---------------------------------------------------------------------------
 export function StatusBadge({ status, publishedAt }: { status: string; publishedAt?: string | null }) {
-  if (status !== 'published') return <span className="a-badge a-badge-muted">پیش‌نویس</span>;
+  if (status !== 'published') return <Badge variant="neutral" label="پیش‌نویس" />;
   if (publishedAt && new Date(publishedAt).getTime() > Date.now()) {
-    return <span className="a-badge a-badge-warn">زمان‌بندی‌شده</span>;
+    return <Badge variant="warning" label="زمان‌بندی‌شده" />;
   }
-  return (
-    <span className="a-badge a-badge-ok">
-      <span className="size-1.5 rounded-full bg-ok" />
-      منتشرشده
-    </span>
-  );
+  return <Badge variant="success" label="منتشرشده" />;
 }
 
 export function Pagination({
@@ -317,110 +273,57 @@ export function Pagination({
   onChange: (page: number) => void;
 }) {
   if (totalPages <= 1) return null;
-  const pages: Array<number | '…'> = [];
-  if (totalPages <= 6) {
-    for (let i = 1; i <= totalPages; i++) pages.push(i);
-  } else {
-    const set = new Set<number>([1, totalPages, page - 1, page, page + 1]);
-    const sorted = [...set].filter((p) => p >= 1 && p <= totalPages).sort((a, b) => a - b);
-    let prev = 0;
-    for (const p of sorted) {
-      if (p - prev > 1) pages.push('…');
-      pages.push(p);
-      prev = p;
-    }
-  }
   return (
     <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-      <p className="text-xs text-muted2">
-        {total != null ? `مجموع: ${total.toLocaleString('fa-IR')} مورد` : null}
-      </p>
-      <nav className="flex flex-wrap items-center gap-1.5" aria-label="صفحه‌بندی">
-        <button
-          type="button"
-          className="a-btn a-btn-ghost a-btn-sm"
-          disabled={page <= 1}
-          onClick={() => onChange(page - 1)}
-          aria-label="صفحه قبلی"
-        >
-          <ChevronRight className="size-4" />
-          قبلی
-        </button>
-        {pages.map((p, idx) =>
-          p === '…' ? (
-            <span key={`e${idx}`} className="px-1 text-muted2">
-              …
-            </span>
-          ) : (
-            <button
-              key={p}
-              type="button"
-              onClick={() => onChange(p)}
-              aria-current={p === page ? 'page' : undefined}
-              className={cx(
-                'a-btn a-btn-sm min-w-8 px-2',
-                p === page ? 'border-accent/50 bg-accent/15 text-accent' : 'a-btn-ghost'
-              )}
-            >
-              {p.toLocaleString('fa-IR')}
-            </button>
-          )
-        )}
-        <button
-          type="button"
-          className="a-btn a-btn-ghost a-btn-sm"
-          disabled={page >= totalPages}
-          onClick={() => onChange(page + 1)}
-          aria-label="صفحه بعدی"
-        >
-          بعدی
-          <ChevronLeft className="size-4" />
-        </button>
-      </nav>
+      <p className="text-xs text-muted2">{total != null ? `مجموع: ${total.toLocaleString('fa-IR')} مورد` : null}</p>
+      <AstryxPagination page={page} totalPages={totalPages} onChange={onChange} label="صفحه‌بندی" size="sm" />
     </div>
   );
 }
 
 export function EmptyState({ icon, title, text, action }: { icon?: ReactNode; title: string; text?: string; action?: ReactNode }) {
-  return (
-    <div className="flex flex-col items-center justify-center gap-2 px-4 py-14 text-center">
-      <span className="mb-1 grid size-14 place-items-center rounded-2xl border border-line2 bg-white/[0.03] text-muted">
-        {icon ?? <Info className="size-6" />}
-      </span>
-      <h3 className="text-base font-bold text-ink">{title}</h3>
-      {text ? <p className="max-w-md text-sm leading-8 text-muted">{text}</p> : null}
-      {action ? <div className="mt-3">{action}</div> : null}
-    </div>
-  );
+  return <AstryxEmptyState title={title} description={text} icon={icon ?? <Info className="size-6" />} actions={action} />;
 }
 
 export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-2xl border border-bad/35 bg-bad/[0.07] px-4 py-8 text-center">
-      <AlertTriangle className="size-6 text-bad" />
-      <p className="max-w-lg text-sm leading-8 text-ink2">{message}</p>
-      {onRetry ? (
-        <Button variant="ghost" size="sm" icon={<RefreshCw className="size-3.5" />} onClick={onRetry}>
-          تلاش دوباره
-        </Button>
-      ) : null}
+    <div className="rounded-2xl border border-bad/35 bg-bad/[0.07] p-3">
+      <Banner
+        status="error"
+        title={message}
+        endContent={
+          onRetry ? (
+            <Button variant="ghost" size="sm" icon={<RefreshCw className="size-3.5" />} onClick={onRetry}>
+              تلاش دوباره
+            </Button>
+          ) : undefined
+        }
+      />
     </div>
   );
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cx('a-skeleton', className)} />;
+  return (
+    <span className={cx('block', className)} aria-hidden="true">
+      <AstryxSkeleton width="100%" height="100%" radius={3} />
+    </span>
+  );
 }
 
 export function Spinner({ className }: { className?: string }) {
-  return <Loader2 className={cx('animate-spin text-accent', className ?? 'size-5')} />;
+  return (
+    <span className={cx('inline-flex items-center justify-center text-accent', className)}>
+      <AstryxSpinner size="md" aria-label="در حال بارگذاری" />
+    </span>
+  );
 }
 
 export function LoadingBlock({ rows = 4 }: { rows?: number }) {
   return (
     <div className="grid gap-3" aria-label="در حال بارگذاری">
       {Array.from({ length: rows }).map((_, i) => (
-        <Skeleton key={i} className="h-12 w-full" />
+        <AstryxSkeleton key={i} width="100%" height={44} radius={3} index={i} />
       ))}
     </div>
   );
@@ -441,8 +344,14 @@ export function PageHeader({
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
         {breadcrumb ? <div className="mb-2 text-xs text-muted2">{breadcrumb}</div> : null}
-        <h1 className="text-xl font-extrabold text-ink sm:text-2xl">{title}</h1>
-        {description ? <p className="mt-1.5 max-w-2xl text-sm leading-8 text-muted">{description}</p> : null}
+        <Heading level={1} className="text-xl font-extrabold text-ink sm:text-2xl">
+          {title}
+        </Heading>
+        {description ? (
+          <Text as="p" className="mt-1.5 max-w-2xl text-sm leading-8 text-muted">
+            {description}
+          </Text>
+        ) : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </div>

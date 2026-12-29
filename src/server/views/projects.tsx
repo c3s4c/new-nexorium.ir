@@ -1,4 +1,4 @@
-/** @jsxImportSource hono/jsx */
+/** @jsxImportSource react */
 import type { Category, Paginated, Project, SiteSettings } from '../../shared/types';
 import type { MarkdownResult } from '../markdown';
 import { formatDateFa } from '../seo';
@@ -43,18 +43,18 @@ export function ProjectsIndexPage({
 }) {
   return (
     <>
-      <section class="page-hero">
-        <div class="container">
+      <section className="page-hero">
+        <div className="container">
           <Breadcrumbs
             items={[
               { name: 'صفحه اصلی', path: '/' },
               { name: 'پروژه‌ها', path: '/projects' },
             ]}
           />
-          <div class="page-hero-inner">
-            <span class="eyebrow">پروژه‌های نکسوریوم</span>
-            <h1 class="page-hero-title">پروژه‌ها و محصولات دیجیتال</h1>
-            <p class="page-hero-desc">
+          <div className="page-hero-inner">
+            <span className="eyebrow">پروژه‌های نکسوریوم</span>
+            <h1 className="page-hero-title">پروژه‌ها و محصولات دیجیتال</h1>
+            <p className="page-hero-desc">
               از ایده تا پیاده‌سازی؛ آشنایی با پروژه‌ها و سرویس‌های توسعه‌یافته در اکوسیستم نکسوریوم. هر پروژه وضعیت مشخص خود را دارد و
               در صورت فعال بودن نشانی آن، از طریق صفحه همان پروژه در دسترس است.
             </p>
@@ -62,16 +62,16 @@ export function ProjectsIndexPage({
         </div>
       </section>
 
-      <section class="section section-list">
-        <div class="container">
+      <section className="section section-list">
+        <div className="container">
           {categories.length ? (
-            <div class="filter-bar filter-bar-simple">
-              <div class="filter-chips" aria-label="فیلتر بر اساس دسته‌بندی">
-                <a class={`chip chip-filter ${!activeCategory ? 'is-active' : ''}`} href={projectsHref({})}>
+            <div className="filter-bar filter-bar-simple">
+              <div className="filter-chips" aria-label="فیلتر بر اساس دسته‌بندی">
+                <a className={`chip chip-filter ${!activeCategory ? 'is-active' : ''}`} href={projectsHref({})}>
                   همه پروژه‌ها
                 </a>
                 {categories.map((cat) => (
-                  <a class={`chip chip-filter ${activeCategory === cat.slug ? 'is-active' : ''}`} href={projectsHref({ category: cat.slug })}>
+                  <a className={`chip chip-filter ${activeCategory === cat.slug ? 'is-active' : ''}`} href={projectsHref({ category: cat.slug })}>
                     {cat.name}
                   </a>
                 ))}
@@ -79,13 +79,13 @@ export function ProjectsIndexPage({
             </div>
           ) : null}
 
-          <div class="list-summary">
+          <div className="list-summary">
             <p>
               {fa(data.total)} پروژه
               {activeCategory ? ` در دسته «${categories.find((c) => c.slug === activeCategory)?.name ?? activeCategory}»` : ''}
             </p>
             {activeCategory ? (
-              <a class="text-link" href="/projects">
+              <a className="text-link" href="/projects">
                 حذف فیلتر
                 <Icon name="x" />
               </a>
@@ -93,14 +93,14 @@ export function ProjectsIndexPage({
           </div>
 
           {data.items.length ? (
-            <div class="cards-grid cards-grid-3">
+            <div className="cards-grid cards-grid-3">
               {data.items.map((project, idx) => (
                 <ProjectCard project={project} eager={idx < 3} />
               ))}
             </div>
           ) : (
             <EmptyState icon="folder" title="پروژه‌ای یافت نشد" text="در این دسته‌بندی فعلاً پروژه‌ای منتشر نشده است.">
-              <a class="btn btn-ghost" href="/projects">
+              <a className="btn btn-ghost" href="/projects">
                 مشاهده همه پروژه‌ها
               </a>
             </EmptyState>
@@ -130,8 +130,8 @@ export function ProjectDetailPage({
   const inProgress = isInProgress(project.project_status);
   return (
     <>
-      <section class="detail-hero">
-        <div class="container">
+      <section className="detail-hero">
+        <div className="container">
           <Breadcrumbs
             items={[
               { name: 'صفحه اصلی', path: '/' },
@@ -139,8 +139,8 @@ export function ProjectDetailPage({
               { name: project.title, path: `/projects/${project.slug}` },
             ]}
           />
-          <div class="detail-grid">
-            <div class="detail-media">
+          <div className="detail-grid">
+            <div className="detail-media">
               <Cover
                 imageId={project.image_id}
                 alt={project.image_alt || project.title}
@@ -150,49 +150,49 @@ export function ProjectDetailPage({
                 eager
               />
             </div>
-            <div class="detail-info">
-              <div class="card-meta">
+            <div className="detail-info">
+              <div className="card-meta">
                 {project.category_name && project.category_slug ? (
-                  <a class="chip chip-link" href={projectsHref({ category: project.category_slug })}>
+                  <a className="chip chip-link" href={projectsHref({ category: project.category_slug })}>
                     {project.category_name}
                   </a>
                 ) : null}
-                <span class={`chip ${inProgress ? 'chip-warn' : 'chip-ok'}`}>{project.project_status}</span>
+                <span className={`chip ${inProgress ? 'chip-warn' : 'chip-ok'}`}>{project.project_status}</span>
               </div>
-              <h1 class="detail-title">{project.title}</h1>
-              <p class="detail-lead">{project.summary}</p>
+              <h1 className="detail-title">{project.title}</h1>
+              <p className="detail-lead">{project.summary}</p>
 
               {inProgress ? (
-                <div class="notice notice-warn">
+                <div className="notice notice-warn">
                   <Icon name="info" />
                   <p>این پروژه در حال حاضر در مرحله توسعه قرار دارد و به‌عنوان سرویس فعال معرفی نمی‌شود.</p>
                 </div>
               ) : null}
 
-              <div class="store-box">
+              <div className="store-box">
                 {project.project_url ? (
                   <>
-                    <a class="btn btn-primary btn-lg" href={project.project_url} target="_blank" rel="noopener noreferrer">
+                    <a className="btn btn-primary btn-lg" href={project.project_url} target="_blank" rel="noopener noreferrer">
                       مشاهده پروژه
                       <Icon name="arrow-up-left" />
                     </a>
-                    <p class="store-note">
+                    <p className="store-note">
                       <Icon name="info" />
                       نشانی پروژه در صفحه جدید باز خواهد شد.
                     </p>
                   </>
                 ) : (
                   <>
-                    <button type="button" class="btn btn-disabled btn-lg" disabled aria-disabled="true">
+                    <button type="button" className="btn btn-disabled btn-lg" disabled aria-disabled="true">
                       مشاهده پروژه
                     </button>
-                    <p class="store-note">
+                    <p className="store-note">
                       <Icon name="info" />
                       {inProgress ? 'نشانی پروژه پس از تکمیل مراحل توسعه اعلام خواهد شد.' : 'نشانی این پروژه هنوز ثبت نشده است.'}
                     </p>
                   </>
                 )}
-                <a class="btn btn-ghost btn-lg" href="/contact">
+                <a className="btn btn-ghost btn-lg" href="/contact">
                   گفت‌وگو درباره این پروژه
                   <Icon name="arrow-left" />
                 </a>
@@ -202,20 +202,20 @@ export function ProjectDetailPage({
         </div>
       </section>
 
-      <section class="section detail-body">
-        <div class="container detail-body-grid">
-          <article class="detail-content">
-            <span class="eyebrow">درباره پروژه</span>
+      <section className="section detail-body">
+        <div className="container detail-body-grid">
+          <article className="detail-content">
+            <span className="eyebrow">درباره پروژه</span>
             {markdown.html ? (
-              <div class="prose" dangerouslySetInnerHTML={{ __html: markdown.html }} />
+              <div className="prose" dangerouslySetInnerHTML={{ __html: markdown.html }} />
             ) : (
-              <p class="detail-lead">{project.summary}</p>
+              <p className="detail-lead">{project.summary}</p>
             )}
           </article>
 
-          <aside class="side-panel product-facts">
-            <h2 class="side-panel-title">اطلاعات پروژه</h2>
-            <dl class="facts-list">
+          <aside className="side-panel product-facts">
+            <h2 className="side-panel-title">اطلاعات پروژه</h2>
+            <dl className="facts-list">
               {project.category_name ? (
                 <div>
                   <dt>دسته‌بندی</dt>
@@ -236,7 +236,7 @@ export function ProjectDetailPage({
                 <dt>نشانی پروژه</dt>
                 <dd>
                   {project.project_url ? (
-                    <a class="text-link" href={project.project_url} target="_blank" rel="noopener noreferrer" dir="ltr">
+                    <a className="text-link" href={project.project_url} target="_blank" rel="noopener noreferrer" dir="ltr">
                       {new URL(project.project_url).hostname}
                     </a>
                   ) : (
@@ -245,9 +245,9 @@ export function ProjectDetailPage({
                 </dd>
               </div>
             </dl>
-            <div class="side-panel-cta">
+            <div className="side-panel-cta">
               <p>ایده یا پروژه‌ای مشابه در ذهن دارید؟ با تیم نکسوریوم در ارتباط باشید.</p>
-              <a class="btn btn-primary btn-block" href="/contact">
+              <a className="btn btn-primary btn-block" href="/contact">
                 شروع همکاری
                 <Icon name="arrow-left" />
               </a>
@@ -257,10 +257,10 @@ export function ProjectDetailPage({
       </section>
 
       {related.length ? (
-        <section class="section section-related">
-          <div class="container">
+        <section className="section section-related">
+          <div className="container">
             <SectionHead eyebrow="پروژه‌های بیشتر" title="سایر پروژه‌های نکسوریوم" action={{ href: '/projects', label: 'مشاهده همه پروژه‌ها' }} />
-            <div class="cards-grid cards-grid-3">
+            <div className="cards-grid cards-grid-3">
               {related.map((item) => (
                 <ProjectCard project={item} />
               ))}
