@@ -21,6 +21,9 @@
     "db:seed:remote": "wrangler d1 execute DB --remote --file=seed.sql"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.36",
+    "@astryxdesign/theme-neutral": "^0.7.36",
+    "@stylexjs/stylex": "^0.19.2",
     "hono": "^5.0.5",
     "mdast-util-to-string": "^4.0.0",
     "rehype-sanitize": "^6.0.0",
@@ -31,6 +34,7 @@
     "unified": "^11.0.5"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "^0.7.36",
     "@eslint/js": "^10.0.1",
     "@fontsource-variable/vazirmatn": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
@@ -41,7 +45,6 @@
     "eslint": "^10.0.0",
     "eslint-plugin-react-hooks": "^7.0.0",
     "globals": "^17.15.1",
-    "lucide-react": "^1.96.0",
     "puppeteer-core": "^26.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

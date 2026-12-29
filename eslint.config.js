@@ -13,6 +13,7 @@ export default tseslint.config(
       'coverage/**',
       'scripts/**',
       '*.config.*',
+      'src/themes/**/*.d.ts',
     ],
   },
   js.configs.recommended,

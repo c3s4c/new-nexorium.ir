@@ -11,6 +11,13 @@ const dist = resolve(root, 'dist');
 await mkdir(dist, { recursive: true });
 await cp(pub, dist, { recursive: true, force: true });
 
+// Astryx design-system stylesheets + the built Nexorium theme, served from /css/* for the
+// server-rendered public website (the admin bundle imports the same files through Vite).
+await mkdir(resolve(dist, 'css'), { recursive: true });
+await cp(resolve(root, 'node_modules/@astryxdesign/core/src/reset.css'), resolve(dist, 'css/astryx-reset.css'));
+await cp(resolve(root, 'node_modules/@astryxdesign/core/dist/astryx.css'), resolve(dist, 'css/astryx.css'));
+await cp(resolve(root, 'src/themes/nexorium/nexorium.css'), resolve(dist, 'css/nexorium.css'));
+
 // Static asset paths bypass Pages Functions entirely (served directly by the edge),
 // everything else is routed through the Hono app in functions/[[path]].ts.
 const routes = {
